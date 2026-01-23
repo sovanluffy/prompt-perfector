@@ -8,7 +8,7 @@ interface LanguageContextType {
   t: (key: keyof typeof translations) => string;
 }
 
-// Centralized Translations for a "Clean" Setup
+// Added 'book_call' and synced keys with your Navigation component
 export const translations = {
   home: { EN: "HOME", KH: "ទំព័រដើម" },
   about: { EN: "ABOUT US", KH: "អំពីយើង" },
@@ -18,6 +18,7 @@ export const translations = {
   blogs: { EN: "BLOGS", KH: "អត្ថបទ" },
   contact: { EN: "CONTACT", KH: "ទំនាក់ទំនង" },
   quote: { EN: "GET A QUOTE", KH: "ស្នើសុំតម្លៃ" },
+  book_call: { EN: "BOOK A CALL", KH: "កក់ការហៅទូរសព្ទ" }, // Added for the button
 };
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
@@ -25,7 +26,10 @@ const LanguageContext = createContext<LanguageContextType | undefined>(undefined
 export const LanguageProvider = ({ children }: { children: ReactNode }) => {
   const [lang, setLang] = useState<Language>('EN');
 
-  const t = (key: keyof typeof translations) => translations[key][lang];
+  // Logic to safely return the translation based on current state
+  const t = (key: keyof typeof translations) => {
+    return translations[key] ? translations[key][lang] : key;
+  };
 
   return (
     <LanguageContext.Provider value={{ lang, setLang, t }}>

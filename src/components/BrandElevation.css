@@ -1,0 +1,180 @@
+/* --- Section Container --- */
+.elevation-section {
+  background-color: #0e0e0e; /* Deep neutral for high-end feel */
+  padding: 100px 0;
+  color: #ffffff;
+  overflow: hidden; /* Necessary to hide the sliding track */
+}
+
+.elevation-header {
+  text-align: center;
+  margin-bottom: 70px;
+  padding: 0 5%;
+}
+
+.elevation-title {
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -1px;
+}
+
+.w-light {
+  font-weight: 300;
+  opacity: 0.7;
+}
+
+/* --- The Infinite Slider Magic --- */
+.slider-container {
+  width: 100%;
+  position: relative;
+  display: flex;
+}
+
+.infinite-track {
+  display: flex;
+  gap: 25px; /* Spacing between cards */
+  width: max-content;
+  padding: 20px 0;
+  /* Animates left to right continuously */
+  animation: scrollInfinite 40s linear infinite;
+}
+
+/* Pause the animation when the user wants to read a card */
+.slider-container:hover .infinite-track {
+  animation-play-state: paused;
+}
+
+@keyframes scrollInfinite {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    /* Moves by exactly half (since we doubled the array in JS) */
+    transform: translateX(calc(-50% - 12.5px)); 
+  }
+}
+
+/* --- The Card Styling --- */
+.elevation-card {
+  position: relative;
+  width: 380px; /* Tall agency-style aspect ratio */
+  height: 540px;
+  border-radius: 30px;
+  overflow: hidden;
+  background: #1a1a1a;
+  flex-shrink: 0; /* Important: Prevents cards from collapsing */
+  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.7) grayscale(0.2);
+  transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1), filter 0.5s ease;
+}
+
+.card-label-top {
+  position: absolute;
+  top: 35px;
+  left: 35px;
+  font-size: 1.8rem;
+  font-weight: 800;
+  z-index: 2;
+  text-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+/* --- Hover / Overlay Reveal --- */
+.card-hover-overlay {
+  position: absolute;
+  inset: 0;
+  /* Premium Glassmorphism + Gradient */
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.8),
+    rgba(0, 0, 0, 0.95)
+  );
+  backdrop-filter: blur(8px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 45px;
+  opacity: 0;
+  z-index: 3;
+  transition: opacity 0.4s ease;
+}
+
+.elevation-card:hover .card-hover-overlay {
+  opacity: 1;
+}
+
+.elevation-card:hover .card-img {
+  transform: scale(1.1);
+  filter: brightness(0.5) grayscale(0);
+}
+
+.elevation-card:hover .card-label-top {
+  opacity: 0;
+}
+
+.overlay-title {
+  font-size: 2rem;
+  font-weight: 800;
+  margin-bottom: 25px;
+  color: #FFCB11; /* Your Signature Gold */
+}
+
+.overlay-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.overlay-list li {
+  font-size: 1.1rem;
+  margin-bottom: 14px;
+  color: #ffffff;
+  padding-left: 18px;
+  border-left: 2px solid #FFCB11;
+  transform: translateX(-15px);
+  transition: transform 0.4s ease;
+  transition-delay: calc(0.05s * var(--li-index)); /* Staggered feel */
+}
+
+.elevation-card:hover .overlay-list li {
+  transform: translateX(0);
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 1024px) {
+  .elevation-card {
+    width: 320px;
+    height: 460px;
+  }
+}
+
+@media (max-width: 768px) {
+  .elevation-section {
+    padding: 60px 0;
+  }
+  
+  .elevation-card {
+    width: 280px;
+    height: 420px;
+  }
+
+  .infinite-track {
+    animation-duration: 25s; /* Speed it up for smaller screens */
+  }
+
+  .card-label-top {
+    font-size: 1.4rem;
+    top: 25px;
+    left: 25px;
+  }
+}

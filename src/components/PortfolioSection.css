@@ -1,0 +1,142 @@
+.portfolio-section {
+  padding: 80px 5%;
+  background-color: #ffffff;
+}
+
+.portfolio-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.portfolio-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 50px;
+}
+
+.portfolio-title {
+  font-size: 3rem;
+  font-weight: 900;
+  letter-spacing: -1px;
+}
+
+.see-all-btn {
+  padding: 12px 24px;
+  border: 1px solid #e0e0e0;
+  border-radius: 50px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.see-all-btn:hover {
+  background: #000;
+  color: #fff;
+}
+
+/* --- Featured Card --- */
+.featured-card {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  background: #0a0a0a;
+  border-radius: 30px;
+  overflow: hidden;
+  color: #fff;
+  margin-bottom: 40px;
+}
+
+.featured-image-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.featured-content {
+  padding: 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.project-logo { height: 40px; width: fit-content; margin-bottom: 25px; }
+
+.featured-content h3 { font-size: 2rem; margin-bottom: 20px; line-height: 1.2; }
+
+.featured-content p { color: #aaa; margin-bottom: 30px; }
+
+/* --- Stats --- */
+.stats-row {
+  display: flex;
+  gap: 30px;
+  margin-bottom: 30px;
+}
+
+.stat-item span {
+  display: block;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #FFCB11; /* Gold highlights */
+}
+
+.stat-item p {
+  font-size: 0.8rem;
+  color: #888;
+  margin: 0;
+}
+
+.read-case-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  color: #FFCB11;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+}
+
+/* --- Small Grid --- */
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+}
+
+.normal-card {
+  background: #f9f9f9;
+  border-radius: 24px;
+  overflow: hidden;
+  transition: transform 0.3s ease;
+}
+
+.normal-card:hover { transform: translateY(-10px); }
+
+.normal-card-image { height: 300px; }
+.normal-card-image img { width: 100%; height: 100%; object-fit: cover; }
+
+.normal-card-info { padding: 30px; }
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.small-logo { height: 30px; }
+
+.badge {
+  background: #eee;
+  padding: 4px 12px;
+  border-radius: 50px;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.normal-card-info h4 { font-size: 1.2rem; margin-bottom: 20px; line-height: 1.4; }
+
+/* --- Mobile Fixes --- */
+@media (max-width: 900px) {
+  .featured-card, .portfolio-grid {
+    grid-template-columns: 1fr;
+  }
+  .featured-content { padding: 30px; }
+}

@@ -1,86 +1,115 @@
+import React from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, Sparkles } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import heroBg from "@/assets/hero-bg.jpg";
+import { useLanguage } from "../context/LanguageContext";
+import "./HeroSection.css";
+
+const services = [
+  { 
+    title: { kh: "ការរចនាគេហទំព័រ", en: "Web Design" }, 
+    label: "Creative", 
+    img: "https://cdn-ileaegf.nitrocdn.com/CCyvPKRoReTMPnpmmYkffMayDEuKhSkA/assets/images/optimized/rev-07b8df1/designindc.com/wp-content/uploads/mobile-apps2x_home-47x323.webp" 
+  },
+  { 
+    title: { kh: "ការអភិវឌ្ឍ App", en: "App Development" }, 
+    label: "Mobile", 
+    img: "https://cdn-ileaegf.nitrocdn.com/CCyvPKRoReTMPnpmmYkffMayDEuKhSkA/assets/images/optimized/rev-07b8df1/designindc.com/wp-content/uploads/graphicdesign2x_home-47x323.webp" 
+  },
+  { 
+    title: { kh: "ម៉ាកយីហោ", en: "Branding" }, 
+    label: "Identity", 
+    img: "https://cdn-ileaegf.nitrocdn.com/CCyvPKRoReTMPnpmmYkffMayDEuKhSkA/assets/images/optimized/rev-07b8df1/designindc.com/wp-content/uploads/webdesign2x_home-47x323.webp" 
+  },
+  { 
+    title: { kh: "យុទ្ធសាស្ត្រ SEO", en: "SEO Strategy" }, 
+    label: "Growth", 
+    img: "https://cdn-ileaegf.nitrocdn.com/CCyvPKRoReTMPnpmmYkffMayDEuKhSkA/assets/images/optimized/rev-07b8df1/designindc.com/wp-content/uploads/marketing-strategy2x_home-47x323.webp" 
+  },
+];
 
 export const HeroSection = () => {
+  const { lang } = useLanguage();
+  const active = lang === 'KH' ? {
+    h1_1: "លើកកម្ពស់អាជីវកម្ម",
+    h1_span: "តាមរយៈការរចនា",
+    h1_2: "បែបច្នៃប្រឌិត",
+    desc: "យើងផ្តល់ជូននូវដំណោះស្រាយបច្ចេកវិទ្យាដ៏ទំនើប និងការរចនាដែលឆ្លុះបញ្ចាំងពីអត្តសញ្ញាណខ្មែរ។",
+    btn1: "ចាប់ផ្តើមគម្រោង",
+    btn2: "សេវាកម្មយើង"
+  } : {
+    h1_1: "Elevate Business",
+    h1_span: "Through Creative",
+    h1_2: "Digital Design",
+    desc: "Modern technology solutions and designs that reflect Khmer identity for the digital era.",
+    btn1: "Start Project",
+    btn2: "Our Services"
+  };
+
   return (
-    <section 
-      className="min-h-screen flex items-center justify-center section-padding pt-32 relative overflow-hidden"
-      style={{
-        backgroundImage: `url(${heroBg})`,
-        backgroundSize: 'cover',
-        backgroundPosition: 'center',
-      }}
-    >
-      {/* Overlay for better text readability */}
-      <div className="absolute inset-0 bg-background/70 backdrop-blur-[2px]" />
-      <div className="container mx-auto text-center relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-secondary text-secondary-foreground text-sm font-medium mb-8"
-        >
-          <Sparkles size={16} />
-          <span>Building things people actually love</span>
-        </motion.div>
-
-        <motion.h1
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.1 }}
-          className="text-4xl md:text-6xl lg:text-7xl font-bold leading-tight mb-6 text-balance"
-        >
-          We craft digital
-          <br />
-          <span className="hero-gradient-text">experiences</span> that
-          <br />
-          feel like home
-        </motion.h1>
-
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-10 text-balance"
-        >
-          No corporate fluff. No endless meetings. Just a small team of humans 
-          who genuinely care about making your ideas come to life.
-        </motion.p>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.3 }}
-          className="flex flex-col sm:flex-row items-center justify-center gap-4"
-        >
-          <Button size="lg" className="rounded-full px-8 gap-2 text-base">
-            Let's Build Together
-            <ArrowRight size={18} />
-          </Button>
-          <Button variant="outline" size="lg" className="rounded-full px-8 text-base">
-            See Our Work
-          </Button>
-        </motion.div>
-
-        {/* Floating elements for visual interest */}
-        <div className="relative mt-16 md:mt-24">
+    <section className="hero-full-screen">
+      <div className="container-full">
+        
+        <div className="hero-text-side">
           <motion.div
-            animate={{ y: [-10, 10, -10] }}
-            transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-            className="absolute -left-4 md:left-20 top-0 w-16 h-16 md:w-24 md:h-24 rounded-2xl bg-secondary opacity-60"
-          />
-          <motion.div
-            animate={{ y: [10, -10, 10] }}
-            transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-            className="absolute -right-4 md:right-20 top-10 w-12 h-12 md:w-20 md:h-20 rounded-full bg-primary/20"
-          />
-          <motion.div
-            animate={{ y: [-5, 15, -5] }}
-            transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-            className="absolute left-1/4 bottom-0 w-8 h-8 md:w-16 md:h-16 rounded-xl bg-accent/30"
-          />
+            key={lang}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+          >
+            <h1 className={`hero-title ${lang === 'KH' ? 'font-khmer' : ''}`}>
+              {active.h1_1} <br />
+              <span className="italic-gold">{active.h1_span}</span> <br />
+              {active.h1_2}
+            </h1>
+            
+            <p className={`hero-desc ${lang === 'KH' ? 'font-khmer' : ''}`}>
+              {active.desc}
+            </p>
+
+            <div className="hero-actions">
+               <button className="btn-gold">{active.btn1}</button>
+               <button className="btn-outline">{active.btn2}</button>
+            </div>
+          </motion.div>
+        </div>
+
+        <div className="hero-slider-side">
+          {/* Column 1 */}
+          <motion.div 
+            className="slider-column"
+            animate={{ y: [0, -1000] }}
+            transition={{ repeat: Infinity, duration: 30, ease: "linear" }}
+          >
+            {[...services, ...services].map((s, i) => (
+              <div key={i} className="service-card">
+                <img src={s.img} alt="" />
+                <div className="card-overlay">
+                  <span className="card-label">{s.label}</span>
+                  <h3 className={`card-title ${lang === 'KH' ? 'font-khmer' : ''}`}>
+                    {lang === 'KH' ? s.title.kh : s.title.en}
+                  </h3>
+                </div>
+              </div>
+            ))}
+          </motion.div>
+
+          {/* Column 2 - Hidden on small mobile for "Clean" look */}
+          <motion.div 
+            className="slider-column desktop-only"
+            animate={{ y: [-1000, 0] }}
+            transition={{ repeat: Infinity, duration: 35, ease: "linear" }}
+          >
+            {[...services, ...services].map((s, i) => (
+              <div key={i} className="service-card">
+                <img src={s.img} alt="" />
+                <div className="card-overlay">
+                  <span className="card-label">{s.label}</span>
+                  <h3 className={`card-title ${lang === 'KH' ? 'font-khmer' : ''}`}>
+                    {lang === 'KH' ? s.title.kh : s.title.en}
+                  </h3>
+                </div>
+              </div>
+            ))}
+          </motion.div>
         </div>
       </div>
     </section>

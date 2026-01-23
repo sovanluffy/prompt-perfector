@@ -1,0 +1,116 @@
+.tech-section {
+  padding: 80px 5%;
+  background-color: #fcfcfc; /* Very light clean background */
+}
+
+.tech-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.tech-header {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.tech-tag {
+  color: #FFCB11;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+}
+
+.tech-title {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 900;
+  color: #111;
+  margin-top: 10px;
+}
+
+.tech-desc {
+  max-width: 600px;
+  margin: 15px auto 0;
+  color: #666;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* --- The Grid & Cards --- */
+.tech-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr); /* 6 per row on desktop */
+  gap: 20px;
+}
+
+.tech-card {
+  background: #ffffff;
+  padding: 25px 15px;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #f0f0f0;
+  transition: all 0.3s ease;
+}
+
+.tech-card:hover {
+  transform: translateY(-8px);
+  border-color: #FFCB11;
+  box-shadow: 0 15px 30px rgba(255, 203, 17, 0.1); /* Subtle Gold Glow */
+}
+
+.icon-box {
+  height: 45px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.tech-icon {
+  max-height: 100%;
+  max-width: 80%;
+  object-fit: contain;
+  /* Start slightly desaturated for cleanliness */
+  filter: grayscale(0.5); 
+  transition: all 0.3s ease;
+}
+
+.tech-card:hover .tech-icon {
+  filter: grayscale(0); /* Full color on hover */
+  transform: scale(1.1);
+}
+
+.tech-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  transition: color 0.3s ease;
+}
+
+.tech-card:hover .tech-label {
+  color: #111;
+}
+
+/* --- Responsive Layout (Mobile: 2 per row) --- */
+@media (max-width: 1024px) {
+  .tech-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .tech-grid {
+    grid-template-columns: repeat(2, 1fr); /* Exactly 2 per row for mobile */
+    gap: 15px;
+  }
+  
+  .tech-card {
+    padding: 20px 10px;
+  }
+}

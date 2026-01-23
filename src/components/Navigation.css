@@ -1,0 +1,106 @@
+/* Import Khmer Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@300;400;700&family=Noto+Sans+Khmer:wght@400;700&display=swap');
+
+:root {
+  --angkor-gold: #ffcc00;
+  --angkor-gold-glow: rgba(255, 204, 0, 0.4);
+  --khmer-font: 'Kantumruy Pro', 'Noto Sans Khmer', sans-serif;
+}
+
+/* 1. TYPOGRAPHY SYSTEM */
+.font-khmer {
+  font-family: var(--khmer-font);
+  letter-spacing: 0.01em;
+  /* Improves Khmer script rendering */
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.6;
+}
+
+/* 2. LOGO BRANDING */
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-icon-box {
+  width: 40px;
+  height: 40px;
+  background-color: var(--angkor-gold);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 20px var(--angkor-gold-glow);
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.logo-icon-box:hover {
+  transform: rotate(15deg) scale(1.1);
+}
+
+/* 3. NAVIGATION LINKS */
+.nav-link-khmer {
+  font-family: var(--khmer-font);
+  color: #d1d1d1;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+  position: relative;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.nav-link-khmer:hover {
+  color: var(--angkor-gold);
+}
+
+/* Authentic Khmer Ornament Hover Effect (៚) */
+.nav-link-khmer::after {
+  content: "៚";
+  position: absolute;
+  bottom: -15px;
+  left: 50%;
+  transform: translateX(-50%) scale(0);
+  font-size: 12px;
+  color: var(--angkor-gold);
+  transition: 0.3s ease;
+  opacity: 0;
+}
+
+.nav-link-khmer:hover::after {
+  transform: translateX(-50%) scale(1);
+  opacity: 1;
+}
+
+/* 4. KHMER DANCE (APSARA) ANIMATION */
+/* Apply this class to your sculpture image */
+.apsara-dance {
+  animation: apsaraFlow 6s ease-in-out infinite;
+  filter: drop-shadow(0 0 10px rgba(255, 204, 0, 0.2));
+}
+
+@keyframes apsaraFlow {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-15px) rotate(3deg);
+  }
+}
+
+/* 5. THEMED BUTTON (ANGKOR STYLE) */
+.btn-angkor-outline {
+  font-family: var(--khmer-font);
+  border: 1px solid var(--angkor-gold) !important;
+  color: var(--angkor-gold) !important;
+  border-radius: 50px;
+  padding: 0 24px;
+  transition: all 0.3s ease !important;
+}
+
+.btn-angkor-outline:hover {
+  background-color: var(--angkor-gold) !important;
+  color: #000 !important;
+  box-shadow: 0 0 15px var(--angkor-gold-glow);
+}

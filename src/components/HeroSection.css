@@ -1,0 +1,277 @@
+/* --- 1. Global Theme & Fonts --- */
+@import url('https://fonts.googleapis.com/css2?family=Kantumruy+Pro:ital,wght@0,100..700;1,100..700&display=swap');
+
+:root {
+  /* Metallic Golden Palette */
+  --gold-light: #FFE391;
+  --gold-primary: #D4AF37;
+  --gold-dark: #996515;
+  --gold-shadow: rgba(212, 175, 55, 0.3);
+  
+  /* Background & Text */
+  --bg-black: #080808;
+  --text-gray: #a0a0a0;
+  --khmer-font: "Kantumruy Pro", sans-serif;
+  
+  /* Animation */
+  --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Base Utility for Khmer Script */
+.font-khmer {
+  font-family: var(--khmer-font);
+  line-height: 1.5 !important;
+  letter-spacing: 0 !important;
+}
+
+/* --- 2. Main Section Wrapper --- */
+.hero-full-screen {
+  background-color: var(--bg-black);
+  width: 100%;
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+/* --- 3. Container Alignment --- */
+.container-full {
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 0 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+  z-index: 10;
+}
+
+/* --- 4. Left Column: Messaging --- */
+.hero-text-side {
+  width: 45%;
+  z-index: 10;
+  padding-right: 40px;
+}
+
+.hero-title {
+  font-size: clamp(2.5rem, 5.5vw, 4.8rem);
+  line-height: 1.1;
+  color: white;
+  margin-bottom: 1.5rem;
+  letter-spacing: -0.01em;
+}
+
+.italic-gold {
+  color: var(--gold-primary);
+  font-weight: 300;
+  font-style: italic;
+  /* Adding a slight metallic text-gradient effect */
+  background: linear-gradient(to right, var(--gold-light), var(--gold-primary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-desc {
+  color: var(--text-gray);
+  font-size: 1.15rem;
+  max-width: 520px;
+  line-height: 1.7;
+  margin-bottom: 3rem;
+}
+
+/* --- 5. Metallic Golden Buttons --- */
+.hero-actions {
+  display: flex;
+  gap: 20px;
+}
+
+.btn-gold {
+  position: relative;
+  background: linear-gradient(135deg, var(--gold-dark) 0%, var(--gold-primary) 50%, var(--gold-light) 100%);
+  color: #000;
+  border: none;
+  padding: 18px 45px;
+  border-radius: 50px;
+  font-weight: 800;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: 0 10px 20px var(--gold-shadow), inset 0 1px 1px rgba(255, 255, 255, 0.5);
+  overflow: hidden;
+}
+
+.btn-gold:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 30px rgba(212, 175, 55, 0.5);
+  filter: brightness(1.1);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--gold-primary);
+  border: 2px solid var(--gold-primary);
+  padding: 16px 43px;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+  transition: 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+.btn-outline:hover {
+  background: rgba(212, 175, 55, 0.1);
+  border-color: var(--gold-light);
+  color: var(--gold-light);
+  transform: translateY(-3px);
+}
+
+.btn-gold:active { transform: translateY(0) scale(0.96); }
+
+/* --- 6. Right Column: Slider --- */
+.hero-slider-side {
+  width: 50%;
+  height: 100vh;
+  display: flex;
+  gap: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Gradient Fade for Slider Edges */
+.hero-slider-side::before,
+.hero-slider-side::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 25%;
+  z-index: 25;
+  pointer-events: none;
+}
+
+.hero-slider-side::before {
+  top: 0;
+  background: linear-gradient(to bottom, var(--bg-black) 10%, transparent);
+}
+
+.hero-slider-side::after {
+  bottom: 0;
+  background: linear-gradient(to top, var(--bg-black) 10%, transparent);
+}
+
+.slider-column {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 50%;
+}
+
+.col-offset {
+  margin-top: -300px;
+}
+
+/* --- 7. Service Cards --- */
+.service-card {
+  position: relative;
+  width: 100%;
+  height: calc(100vh / 1.8);
+  min-height: 480px;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #111;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  flex-shrink: 0;
+}
+
+.service-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.5) grayscale(0.2);
+  transition: all 0.9s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.service-card:hover img {
+  filter: brightness(0.8) grayscale(0);
+  transform: scale(1.08);
+}
+
+.card-overlay {
+  position: absolute;
+  inset: 0;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, transparent 50%);
+  z-index: 5;
+}
+
+.card-label {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--gold-primary);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+.card-title {
+  font-size: 1.8rem;
+  color: white;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* --- 8. Clean & Clear Responsive Design --- */
+@media (max-width: 1024px) {
+  .container-full {
+    flex-direction: column;
+    padding: 120px 24px 60px;
+    text-align: center;
+  }
+  
+  .hero-text-side {
+    width: 100%;
+    padding-right: 0;
+    margin-bottom: 60px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .hero-desc { margin: 0 auto 30px; }
+  .hero-actions { justify-content: center; }
+
+  .hero-slider-side {
+    width: 100%;
+    height: 500px;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-actions {
+    flex-direction: column;
+    width: 100%;
+    max-width: 320px;
+  }
+
+  .btn-gold, .btn-outline {
+    width: 100%;
+    padding: 18px 0;
+  }
+
+  .hero-title { font-size: 2.2rem; }
+
+  /* Keep only one column on mobile to remain clean */
+  .col-offset { display: none; }
+  .slider-column { width: 100%; }
+}

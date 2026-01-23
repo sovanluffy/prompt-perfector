@@ -1,0 +1,176 @@
+/* --- 1. Global Section Styles --- */
+.partner-section {
+  background-color: #080808; /* Ultra Dark */
+  padding: 100px 0 60px;
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+/* --- 2. Grid & Container --- */
+.partner-container {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 40px;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr; /* Desktop Side-by-Side */
+  gap: 80px;
+  align-items: center;
+}
+
+/* --- 3. Text & Messaging --- */
+.partner-content {
+  z-index: 10;
+}
+
+.partner-heading {
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  color: #ffffff;
+  line-height: 1.1;
+  margin-bottom: 25px;
+  font-weight: 800;
+}
+
+.gold-text {
+  color: #D4AF37;
+  font-weight: 300;
+  font-style: italic;
+  /* Metallic Text Effect */
+  background: linear-gradient(to right, #FFE391, #D4AF37);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.partner-desc {
+  color: #a0a0a0;
+  font-size: 1.15rem;
+  line-height: 1.8;
+  max-width: 520px;
+  margin-bottom: 40px;
+}
+
+/* --- 4. Video Box Styling --- */
+.video-inner {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16/9;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #111;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+.video-inner video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Hidden by default on desktop, shown on mobile */
+.mobile-video-block {
+  display: none;
+}
+
+/* --- 5. Logo Ticker (Infinite Scroll) --- */
+.logo-ticker {
+  margin-top: 100px;
+  padding: 40px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  width: 100%;
+  /* Makes logos fade out at edges */
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 15%,
+    black 85%,
+    transparent
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 15%,
+    black 85%,
+    transparent
+  );
+}
+
+.logo-track {
+  display: flex;
+  gap: 80px;
+  align-items: center;
+}
+
+.ticker-img {
+  height: 35px;
+  width: auto;
+  filter: grayscale(1) brightness(1.8);
+  opacity: 0.4;
+  transition: all 0.3s ease;
+}
+
+.ticker-img:hover {
+  opacity: 1;
+  filter: grayscale(0) brightness(1);
+}
+
+/* --- 6. Responsive Logic (Mobile & Tablet) --- */
+
+@media (max-width: 1024px) {
+  .partner-section {
+    padding: 80px 0 40px;
+  }
+
+  .partner-container {
+    grid-template-columns: 1fr; /* Stack into 1 column */
+    text-align: center;
+    gap: 40px;
+    padding: 0 24px;
+  }
+
+  /* Desktop Video side disappears */
+  .desktop-video-wrapper {
+    display: none;
+  }
+
+  /* Video moves under the title */
+  .mobile-video-block {
+    display: block;
+    margin: 20px auto 30px;
+    width: 100%;
+    max-width: 650px; /* Prevents video from getting too giant on tablets */
+  }
+
+  .partner-desc {
+    margin: 0 auto 40px;
+  }
+
+  .partner-actions {
+    display: flex;
+    justify-content: center;
+  }
+
+  .logo-ticker {
+    margin-top: 60px;
+  }
+}
+
+@media (max-width: 480px) {
+  .partner-heading {
+    font-size: 2rem; /* Clearer reading size for small phones */
+  }
+
+  .logo-track {
+    gap: 40px; /* Tighter logos for small screens */
+  }
+
+  .ticker-img {
+    height: 25px;
+  }
+
+  .btn-gold {
+    width: 100%; /* Easy thumb-reach on mobile */
+  }
+}

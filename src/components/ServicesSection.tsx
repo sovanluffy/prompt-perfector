@@ -24,19 +24,21 @@ const services = [
 
 export const ServicesSection = () => {
   return (
-    <section className="py-24 px-[5%] bg-white border-t border-gray-100">
+    /* Section Background: Soft Pearl (#F9F9F7) */
+    <section className="py-24 px-[5%] bg-[#F9F9F7] border-t border-[#0D2B45]/10">
       <div className="max-w-7xl mx-auto">
         
         {/* Section Header */}
         <div className="flex justify-between items-end mb-16">
-          <h2 className="text-4xl font-black uppercase tracking-tighter">
-            Our <span className="font-light text-gray-400">Services</span>
+          <h2 className="text-5xl font-black uppercase tracking-tighter text-[#0D2B45]">
+            Our <span className="font-light italic text-[#C5A059]">Services</span>
           </h2>
           <a 
             href="https://gojilabs.com/services/" 
-            className="px-6 py-2 border border-black hover:bg-black hover:text-white transition-all font-bold uppercase text-[10px] tracking-widest rounded-none"
+            /* Button: Navy Outline Style */
+            className="px-8 py-3 border-2 border-[#0D2B45] text-[#0D2B45] hover:bg-[#0D2B45] hover:text-white transition-all font-bold uppercase text-[10px] tracking-widest rounded-none"
           >
-            See all Services
+            Explore Expertise
           </a>
         </div>
 
@@ -45,31 +47,35 @@ export const ServicesSection = () => {
           {services.map((service, index) => (
             <div 
               key={index} 
-              className="flex flex-col md:flex-row group border border-gray-100 hover:border-black transition-colors duration-500 rounded-none bg-[#fafafa]"
+              /* Card: White body with Navy border on hover */
+              className="flex flex-col md:flex-row group border border-[#0D2B45]/10 hover:border-[#0D2B45] transition-all duration-500 rounded-none bg-white shadow-sm hover:shadow-xl"
             >
               {/* Image Side */}
-              <div className="md:w-1/3 overflow-hidden border-b md:border-b-0 md:border-r border-gray-100 group-hover:border-black transition-colors">
+              <div className="md:w-1/3 overflow-hidden border-b md:border-b-0 md:border-r border-[#0D2B45]/10 group-hover:border-[#0D2B45] transition-colors relative">
                 <img 
                   src={service.image} 
                   alt={service.title} 
-                  className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 group-hover:scale-105"
+                  /* Subtle navy tint on the grayscale images */
+                  className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 group-hover:scale-110 opacity-90 group-hover:opacity-100"
                 />
+                <div className="absolute inset-0 bg-[#0D2B45]/5 group-hover:bg-transparent transition-colors" />
               </div>
 
               {/* Content Side */}
-              <div className="md:w-2/3 p-10 md:p-16 flex flex-col justify-center bg-white">
-                <h3 className="text-3xl font-black uppercase tracking-tight mb-6">
+              <div className="md:w-2/3 p-12 md:p-20 flex flex-col justify-center">
+                <h3 className="text-3xl font-bold uppercase tracking-tight mb-6 text-[#0D2B45]">
                   {service.title}
                 </h3>
-                <p className="text-gray-600 text-lg leading-relaxed mb-8 max-w-2xl">
+                <p className="text-[#4A5E6F] text-lg leading-relaxed mb-10 max-w-2xl font-medium">
                   {service.description}
                 </p>
                 <div>
                   <a 
                     href={service.link} 
-                    className="inline-flex items-center gap-3 text-xs font-black uppercase tracking-[2px] border-b-2 border-black pb-1 hover:gap-6 transition-all"
+                    /* CTA: Brushed Gold text with Navy underlined hover */
+                    className="inline-flex items-center gap-3 text-xs font-black uppercase tracking-[2px] text-[#C5A059] border-b-2 border-transparent hover:border-[#0D2B45] pb-2 hover:gap-6 transition-all"
                   >
-                    Learn more <ArrowRight size={16} />
+                    Partner with us <ArrowRight size={18} />
                   </a>
                 </div>
               </div>

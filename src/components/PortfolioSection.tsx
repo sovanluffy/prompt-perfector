@@ -30,64 +30,73 @@ const projects = [
 
 export const PortfolioSection = () => {
   return (
-    <section className="py-20 px-[5%] bg-white">
+    /* Background changed to Soft Pearl (#F9F9F7) */
+    <section className="py-24 px-[5%] bg-[#F9F9F7]">
       <div className="max-w-7xl mx-auto">
+        
         {/* Header */}
-        <div className="flex justify-between items-end mb-12">
-          <h2 className="text-5xl font-black uppercase tracking-tighter">
-            Our <span className="font-light text-gray-400">Work</span>
+        <div className="flex justify-between items-end mb-16">
+          <h2 className="text-5xl font-black uppercase tracking-tighter text-[#0D2B45]">
+            Our <span className="font-light italic text-[#C5A059]">Work</span>
           </h2>
-          <button className="px-6 py-2 border border-black hover:bg-black hover:text-white transition-all font-bold uppercase text-xs rounded-none">
-            See all Work
+          {/* Button: Navy Outline Style */}
+          <button className="px-8 py-3 border-2 border-[#0D2B45] text-[#0D2B45] hover:bg-[#0D2B45] hover:text-white transition-all font-bold uppercase text-[10px] tracking-widest rounded-none">
+            See all Case Studies
           </button>
         </div>
 
-        {/* Featured Premium Card - SHARP CORNERS */}
-        <div className="flex flex-col md:flex-row bg-black text-white rounded-none overflow-hidden mb-10">
+        {/* Featured Premium Card - Midnight Navy Background */}
+        <div className="flex flex-col md:flex-row bg-[#0D2B45] text-white rounded-none overflow-hidden mb-12 shadow-2xl">
           <div className="md:w-3/5 overflow-hidden">
             <img 
               src="https://gojilabs.com/wp-content/uploads/2024/10/predictionstrike-card-large_v2.webp" 
               alt="PredictionStrike" 
-              className="w-full h-full object-cover hover:scale-105 transition-transform duration-700 grayscale hover:grayscale-0"
+              className="w-full h-full object-cover opacity-80 hover:opacity-100 hover:scale-105 transition-all duration-700 grayscale hover:grayscale-0"
             />
           </div>
-          <div className="md:w-2/5 p-12 flex flex-col justify-center">
-            <img src="https://gojilabs.com/wp-content/uploads/2025/09/logo-prediction-strike-hor-inverted.webp" className="h-8 w-fit mb-8" alt="Logo" />
-            <h3 className="text-3xl font-bold mb-6 leading-tight">We Designed the World’s First Sports Stock Exchange.</h3>
-            <div className="flex gap-10 mb-10">
+          <div className="md:w-2/5 p-14 flex flex-col justify-center border-l border-white/10">
+            <img src="https://gojilabs.com/wp-content/uploads/2025/09/logo-prediction-strike-hor-inverted.webp" className="h-7 w-fit mb-10 opacity-90" alt="Logo" />
+            <h3 className="text-3xl font-bold mb-8 leading-tight tracking-tight">We Designed the World’s First Sports Stock Exchange.</h3>
+            
+            <div className="grid grid-cols-2 gap-8 mb-12">
               <div className="stat-item">
-                <span className="text-3xl font-black text-[#FFCB11] block">3,637%</span>
-                <p className="text-[10px] uppercase tracking-widest text-gray-400">Increase in Sessions</p>
+                <span className="text-3xl font-black text-[#C5A059] block">3,637%</span>
+                <p className="text-[10px] uppercase tracking-widest text-gray-400 mt-1">Increase in Sessions</p>
               </div>
               <div className="stat-item">
-                <span className="text-3xl font-black text-[#FFCB11] block">1,305%</span>
-                <p className="text-[10px] uppercase tracking-widest text-gray-400">Deposits Over $100</p>
+                <span className="text-3xl font-black text-[#C5A059] block">1,305%</span>
+                <p className="text-[10px] uppercase tracking-widest text-gray-400 mt-1">Deposits Over $100</p>
               </div>
             </div>
-            <button className="flex items-center gap-2 text-[#FFCB11] font-bold uppercase text-xs tracking-widest hover:gap-4 transition-all">
-              Read Case Study <ArrowUpRight size={16} />
+            
+            <button className="flex items-center gap-2 text-[#C5A059] font-bold uppercase text-[10px] tracking-[0.2em] hover:gap-4 transition-all group">
+              View Strategy <ArrowUpRight size={18} className="group-hover:-translate-y-1 transition-transform" />
             </button>
           </div>
         </div>
 
-        {/* Smaller Grid - SHARP CORNERS */}
-        <div className="grid md:grid-cols-2 gap-8">
+        {/* Smaller Grid - Navy Text & Gold Accents */}
+        <div className="grid md:grid-cols-2 gap-10">
           {projects.map((p) => (
-            <div key={p.id} className="group bg-gray-50 border border-gray-100 rounded-none overflow-hidden hover:border-black transition-colors">
-              <div className="h-80 overflow-hidden">
-                <img src={p.image} alt={p.title} className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" />
+            <div key={p.id} className="group bg-white border border-gray-200 rounded-none overflow-hidden hover:shadow-xl hover:border-[#C5A059]/30 transition-all duration-500">
+              <div className="h-80 overflow-hidden relative">
+                <img src={p.image} alt={p.title} className="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-110 transition-all duration-700" />
+                <div className="absolute inset-0 bg-[#0D2B45]/10 group-hover:bg-transparent transition-colors" />
               </div>
-              <div className="p-8">
-                <div className="flex justify-between items-start mb-6">
-                   <img src={p.logo} alt="Logo" className="h-6" />
-                   <span className="text-[10px] font-bold bg-gray-200 px-3 py-1 rounded-none uppercase tracking-widest">{p.category}</span>
+              <div className="p-10">
+                <div className="flex justify-between items-center mb-8">
+                   <img src={p.logo} alt="Logo" className="h-5 opacity-80" />
+                   <span className="text-[9px] font-bold text-[#C5A059] border border-[#C5A059]/30 px-3 py-1 rounded-none uppercase tracking-widest">
+                     {p.category}
+                   </span>
                 </div>
-                <h4 className="text-xl font-bold mb-6 h-14 overflow-hidden">{p.title}</h4>
-                <div className="flex gap-8">
+                <h4 className="text-xl font-bold mb-8 text-[#0D2B45] leading-snug h-14 overflow-hidden">{p.title}</h4>
+                
+                <div className="flex gap-12 border-t border-gray-100 pt-8">
                   {p.stats.map((s, i) => (
                     <div key={i}>
-                      <span className="text-xl font-black block">{s.value}</span>
-                      <p className="text-[10px] text-gray-500 uppercase tracking-widest">{s.label}</p>
+                      <span className="text-2xl font-black text-[#0D2B45] block">{s.value}</span>
+                      <p className="text-[9px] text-[#4A5E6F] font-medium uppercase tracking-widest mt-1">{s.label}</p>
                     </div>
                   ))}
                 </div>

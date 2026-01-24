@@ -1,11 +1,21 @@
+/* --- Brand Variables: Executive Trust --- */
+:root {
+  --primary-navy: #0D2B45;     /* Established & High-Value */
+  --accent-gold: #C5A059;      /* Brushed Gold */
+  --bg-pearl: #F9F9F7;         /* Soft Pearl Background */
+  --secondary-slate: #546E7A;  /* Steel Slate */
+  --white: #ffffff;
+}
+
 /* --- 1. Section & Header Layout --- */
 .talent-section {
   padding: 100px 5%;
-  background-color: #ffffff;
+  background-color: var(--bg-pearl);
   display: flex;
   flex-direction: column;
   align-items: center;
   overflow: hidden;
+  font-family: 'Inter', sans-serif;
 }
 
 .talent-intro {
@@ -17,19 +27,20 @@
 .talent-title {
   font-size: clamp(2.2rem, 5vw, 3.5rem);
   font-weight: 900;
-  color: #000;
+  color: var(--primary-navy);
   margin-bottom: 20px;
   line-height: 1.1;
 }
 
 .weight-light {
   font-weight: 300;
+  color: var(--secondary-slate);
 }
 
 /* --- 2. Network Container --- */
 .network-container {
   display: flex;
-  flex-direction: column; /* Mobile stack */
+  flex-direction: column; /* Stack on mobile */
   align-items: center;
   justify-content: center;
   width: 100%;
@@ -45,9 +56,10 @@
   border-radius: 40px;
   overflow: hidden;
   position: relative;
-  background: #000;
+  background: var(--primary-navy);
   cursor: pointer;
-  transition: transform 0.5s cubic-bezier(0.2, 1, 0.3, 1), box-shadow 0.5s ease;
+  transition: transform 0.6s cubic-bezier(0.2, 1, 0.3, 1), box-shadow 0.5s ease;
+  border: 1px solid rgba(13, 43, 69, 0.05);
 }
 
 /* Desktop Overlap Positions */
@@ -59,8 +71,8 @@
 
 /* Hover States for Cards */
 .network-box:hover {
-  transform: translateY(-10px) scale(1.02);
-  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.2);
+  transform: translateY(-15px) scale(1.02);
+  box-shadow: 0 40px 80px rgba(13, 43, 69, 0.15);
   z-index: 5;
 }
 
@@ -68,13 +80,13 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 0.7;
-  filter: brightness(0.8) grayscale(0.3);
-  transition: transform 0.8s ease, filter 0.5s ease;
+  opacity: 0.6;
+  filter: brightness(0.7) grayscale(0.4);
+  transition: transform 1s ease, filter 0.5s ease;
 }
 
 .network-box:hover .bg-img {
-  filter: brightness(0.9) grayscale(0);
+  filter: brightness(0.8) grayscale(0.1);
   transform: scale(1.1);
 }
 
@@ -87,27 +99,30 @@
   justify-content: flex-end;
   align-items: center;
   text-align: center;
-  color: white;
-  background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+  color: var(--white);
+  /* Navy Gradient for depth */
+  background: linear-gradient(transparent, rgba(13, 43, 69, 0.95));
 }
 
 .box-title {
   font-size: 2.2rem;
   font-weight: 800;
   margin-bottom: 10px;
+  letter-spacing: -0.5px;
 }
 
 .box-text {
   font-size: 0.95rem;
-  opacity: 0.9;
-  line-height: 1.5;
-  max-width: 280px;
+  opacity: 0.85;
+  line-height: 1.6;
+  max-width: 300px;
+  color: var(--bg-pearl);
 }
 
 /* --- 4. The Center Hub & Running Border --- */
 .hub-wrapper {
   position: relative;
-  width: 320px; /* Mobile size */
+  width: 320px; 
   height: 320px;
   display: flex;
   align-items: center;
@@ -118,23 +133,23 @@
 
 @media (min-width: 1024px) {
   .hub-wrapper {
-    width: 400px; /* Desktop size */
-    height: 400px;
+    width: 420px; 
+    height: 420px;
     margin: 0; 
   }
 }
 
-/* The Animated Running Light */
+/* The Animated Running Light - Metallic Gold */
 .running-border {
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  padding: 6px; /* Width of the border */
+  padding: 5px; 
   background: conic-gradient(
     from 0deg,
     transparent 0%,
     transparent 15%,
-    #FFCB11 25%, 
+    var(--accent-gold) 25%, 
     transparent 35%,
     transparent 100%
   );
@@ -142,7 +157,7 @@
   mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
-  animation: rotateBorder 3s linear infinite;
+  animation: rotateBorder 4s linear infinite;
 }
 
 @keyframes rotateBorder {
@@ -151,78 +166,91 @@
 }
 
 .center-hub {
-  width: calc(100% - 12px);
-  height: calc(100% - 12px);
-  background: #ffffff;
+  width: calc(100% - 10px);
+  height: calc(100% - 10px);
+  background: var(--white);
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 20px 50px rgba(13, 43, 69, 0.08);
+  border: 1px solid rgba(197, 160, 89, 0.15);
 }
 
 /* --- 5. Hub Content Typography --- */
 .hub-content {
   text-align: center;
-  padding: 30px;
+  padding: 40px;
 }
 
 .hub-number {
-  color: #7d9dfa;
+  color: var(--accent-gold);
   font-weight: 700;
-  font-size: 0.85rem;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+  display: block;
 }
 
 .hub-logo {
-  font-size: 2rem;
+  font-size: 2.2rem;
   font-weight: 900;
-  color: #000;
-  margin: 10px 0;
-  letter-spacing: 1px;
+  color: var(--primary-navy);
+  margin: 15px 0;
+  letter-spacing: -0.5px;
 }
 
 .in-circle {
   display: inline-block;
-  border: 1.5px solid #000;
+  border: 2px solid var(--primary-navy);
   border-radius: 50%;
-  width: 26px;
-  height: 26px;
+  width: 28px;
+  height: 28px;
   font-size: 0.9rem;
   line-height: 24px;
   text-align: center;
+  vertical-align: middle;
+  margin-left: 4px;
 }
 
 .hub-text {
-  font-size: 0.9rem;
-  color: #555;
-  line-height: 1.5;
-  margin-bottom: 15px;
+  font-size: 0.95rem;
+  color: var(--secondary-slate);
+  line-height: 1.6;
+  margin-bottom: 20px;
+  max-width: 240px;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .hub-link {
-  color: #7d9dfa;
+  color: var(--accent-gold);
   text-decoration: none;
   font-weight: 800;
-  font-size: 0.95rem;
-  border-bottom: 2px solid #7d9dfa;
-  transition: opacity 0.3s;
+  font-size: 1rem;
+  padding-bottom: 4px;
+  border-bottom: 2px solid var(--accent-gold);
+  transition: all 0.3s ease;
 }
 
 .hub-link:hover {
-  opacity: 0.6;
+  color: var(--primary-navy);
+  border-color: var(--primary-navy);
 }
 
 /* --- 6. Mobile Responsiveness --- */
 @media (max-width: 1024px) {
+  .talent-section { padding: 80px 5%; }
+  
   .network-box {
-    height: 320px;
+    height: 340px;
+    border-radius: 30px;
   }
   
-  .box-title {
-    font-size: 1.8rem;
-  }
+  .box-title { font-size: 1.8rem; }
 
   .network-box:hover {
-    transform: none; /* Less movement on mobile touch */
+    transform: translateY(-5px); /* Subtle on mobile */
   }
 }

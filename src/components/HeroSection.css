@@ -3,15 +3,19 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&display=swap');
 
 :root {
-  /* Metallic Golden Palette */
-  --gold-light: #FFE391;
-  --gold-primary: #D4AF37;
-  --gold-dark: #996515;
-  --gold-shadow: rgba(212, 175, 55, 0.3);
+  /* Executive Trust Palette */
+  --navy-primary: #0D2B45;    /* Midnight Navy */
+  --gold-primary: #C5A059;    /* Brushed Gold */
+  --gold-light: #DBC08D;      /* Tint of Gold */
+  --gold-dark: #8E7037;       /* Shade of Gold */
+  --pearl-bg: #F9F9F7;        /* Soft Pearl Background */
   
-  /* Background & Text */
-  --bg-black: #080808;
-  --text-gray: #a0a0a0;
+  /* UI Accents */
+  --text-main: #0D2B45;
+  --text-muted: #4A5E6F;
+  --gold-shadow: rgba(197, 160, 89, 0.25);
+  
+  /* Fonts */
   --khmer-font: "Kantumruy Pro", sans-serif;
   --main-font: "Inter", sans-serif;
   
@@ -27,10 +31,11 @@
 }
 
 body {
-  background-color: var(--bg-black);
+  background-color: var(--pearl-bg);
   font-family: var(--main-font);
-  color: white;
+  color: var(--text-main);
   overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
 }
 
 /* Base Utility for Khmer Script */
@@ -42,7 +47,7 @@ body {
 
 /* --- 2. Main Section Wrapper --- */
 .hero-full-screen {
-  background-color: var(--bg-black);
+  background-color: var(--pearl-bg);
   width: 100%;
   height: 100vh;
   position: relative;
@@ -74,7 +79,7 @@ body {
 .hero-title {
   font-size: clamp(2.5rem, 5.5vw, 4.8rem);
   line-height: 1.1;
-  color: white;
+  color: var(--navy-primary);
   margin-bottom: 1.5rem;
   letter-spacing: -0.03em;
   font-weight: 900;
@@ -84,14 +89,14 @@ body {
   color: var(--gold-primary);
   font-weight: 300;
   font-style: italic;
-  background: linear-gradient(to right, var(--gold-light), var(--gold-primary), var(--gold-dark));
+  background: linear-gradient(to right, var(--gold-dark), var(--gold-primary), var(--gold-light));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   display: inline-block;
 }
 
 .hero-desc {
-  color: var(--text-gray);
+  color: var(--text-muted);
   font-size: 1.15rem;
   max-width: 520px;
   line-height: 1.7;
@@ -99,7 +104,7 @@ body {
   font-weight: 400;
 }
 
-/* --- 5. Metallic Golden Buttons --- */
+/* --- 5. Executive Buttons --- */
 .hero-actions {
   display: flex;
   gap: 20px;
@@ -108,7 +113,7 @@ body {
 .btn-gold {
   position: relative;
   background: linear-gradient(135deg, var(--gold-dark) 0%, var(--gold-primary) 50%, var(--gold-light) 100%);
-  color: #000;
+  color: white; /* Clean white text for high contrast on gold */
   border: none;
   padding: 18px 45px;
   border-radius: 50px;
@@ -125,14 +130,14 @@ body {
 
 .btn-gold:hover {
   transform: translateY(-5px);
-  box-shadow: 0 15px 30px rgba(212, 175, 55, 0.5);
-  filter: brightness(1.1);
+  box-shadow: 0 15px 30px rgba(197, 160, 89, 0.4);
+  filter: brightness(1.05);
 }
 
 .btn-outline {
   background: transparent;
-  color: var(--gold-primary);
-  border: 1px solid var(--gold-primary);
+  color: var(--navy-primary);
+  border: 2px solid var(--navy-primary);
   padding: 18px 45px;
   border-radius: 50px;
   font-weight: 700;
@@ -141,14 +146,12 @@ body {
   letter-spacing: 2px;
   cursor: pointer;
   transition: 0.3s ease;
-  backdrop-filter: blur(10px);
   text-align: center;
 }
 
 .btn-outline:hover {
-  background: rgba(212, 175, 55, 0.1);
-  border-color: var(--gold-light);
-  color: var(--gold-light);
+  background: var(--navy-primary);
+  color: white;
   transform: translateY(-3px);
 }
 
@@ -162,7 +165,7 @@ body {
   overflow: hidden;
 }
 
-/* Gradient Fade for Slider Edges */
+/* Gradient Fade (Adjusted for Light Background) */
 .hero-slider-side::before,
 .hero-slider-side::after {
   content: "";
@@ -176,12 +179,12 @@ body {
 
 .hero-slider-side::before {
   top: 0;
-  background: linear-gradient(to bottom, var(--bg-black) 0%, transparent);
+  background: linear-gradient(to bottom, var(--pearl-bg) 0%, transparent);
 }
 
 .hero-slider-side::after {
   bottom: 0;
-  background: linear-gradient(to top, var(--bg-black) 0%, transparent);
+  background: linear-gradient(to top, var(--pearl-bg) 0%, transparent);
 }
 
 .slider-column {
@@ -203,8 +206,8 @@ body {
   min-height: 400px;
   border-radius: 20px;
   overflow: hidden;
-  background: #111;
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  background: var(--navy-primary); /* Navy core for cards */
+  border: 1px solid rgba(13, 43, 69, 0.1);
   flex-shrink: 0;
 }
 
@@ -212,12 +215,12 @@ body {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: brightness(0.4) grayscale(0.5);
+  filter: brightness(0.6) grayscale(0.2);
   transition: all 1s cubic-bezier(0.19, 1, 0.22, 1);
 }
 
 .service-card:hover img {
-  filter: brightness(0.7) grayscale(0);
+  filter: brightness(0.8) grayscale(0);
   transform: scale(1.1);
 }
 
@@ -228,13 +231,13 @@ body {
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 60%);
+  background: linear-gradient(to top, rgba(13, 43, 69, 0.9) 0%, transparent 60%);
   z-index: 5;
 }
 
 .card-label {
   font-size: 0.7rem;
-  color: var(--gold-primary);
+  color: var(--gold-light);
   text-transform: uppercase;
   letter-spacing: 3px;
   margin-bottom: 8px;
@@ -284,7 +287,6 @@ body {
 @media (max-width: 640px) {
   .hero-title { 
     font-size: 2.6rem; 
-    letter-spacing: -0.04em;
   }
 
   .hero-actions {
@@ -297,8 +299,7 @@ body {
   .btn-gold, .btn-outline {
     width: 100%;
     padding: 18px 0;
-    font-size: 0.75rem;
-    border-radius: 12px; /* Cleaner, modern rounding */
+    border-radius: 12px;
   }
 
   .hero-slider-side {
@@ -306,15 +307,11 @@ body {
   }
 
   .service-card {
-    border-radius: 0; /* Wall-to-wall look */
+    border-radius: 0;
     min-height: 300px;
   }
 
   .col-offset {
     margin-top: 40px;
-  }
-
-  .card-title {
-    font-size: 1.2rem;
   }
 }

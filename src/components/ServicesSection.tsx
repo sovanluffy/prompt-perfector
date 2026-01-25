@@ -29,18 +29,22 @@ export const ServicesSection = () => {
       <div className="max-w-7xl mx-auto">
         
         {/* Section Header */}
-        <div className="flex justify-between items-end mb-16">
-          <h2 className="text-5xl font-black uppercase tracking-tighter text-[#0D2B45]">
-            Our <span className="font-light italic text-[#C5A059]">Services</span>
-          </h2>
-          <a 
-            href="https://gojilabs.com/services/" 
-            /* Button: Navy Outline Style */
-            className="px-8 py-3 border-2 border-[#0D2B45] text-[#0D2B45] hover:bg-[#0D2B45] hover:text-white transition-all font-bold uppercase text-[10px] tracking-widest rounded-none"
-          >
-            Explore Expertise
-          </a>
-        </div>
+       <div className="flex flex-col-12 md:flex-row justify-between items-center md:items-end mb-10 md:mb-16 gap-6 md:gap-0">
+  
+  {/* Title: Uses responsive text sizes */}
+  <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black uppercase tracking-tighter text-[#0D2B45] text-center md:text-left leading-none">
+    Our <span className="font-serif italic font-light text-[#C5A059]">Services</span>
+  </h2>
+
+  {/* Button: Smaller padding and font size on mobile */}
+  <a 
+    href="https://gojilabs.com/services/" 
+    className="px-6 py-2.5 md:px-8 md:py-3 border-2 border-[#0D2B45] text-[#0D2B45] hover:bg-[#0D2B45] hover:text-white transition-all font-bold uppercase text-[9px] md:text-[10px] tracking-widest rounded-full whitespace-nowrap"
+  >
+    Explore Expertise
+  </a>
+  
+</div>
 
         {/* Services List */}
         <div className="space-y-12">

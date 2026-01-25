@@ -1,71 +1,68 @@
 import React from "react";
-import { Linkedin, Facebook, Instagram, Twitter, Mail, Phone, ArrowUpRight } from "lucide-react";
+import { Linkedin, Facebook, Instagram, Mail, Phone, ArrowUpRight } from "lucide-react";
+import "./Footer.css";
 
 export const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-[#0D2B45] text-white pt-24 pb-12 px-[5%] font-sans overflow-hidden">
-      <div className="max-w-7xl mx-auto">
+    <footer className="footer-section">
+      <div className="footer-container">
         
-        {/* TOP SECTION: BIG BRANDING & CALL TO ACTION */}
-        <div className="flex flex-col md:flex-row justify-between items-end mb-20 gap-8">
-          <div className="max-w-xl">
-            <h2 className="text-5xl md:text-7xl font-black uppercase tracking-tighter leading-[0.85] mb-6">
+        {/* TOP SECTION: BIG BRANDING */}
+        <div className="footer-top">
+          <div className="footer-cta-text">
+            <h2 className="footer-heading">
               Let's create <br /> 
-              <span className="text-[#C5A059]">something great.</span>
+              <span className="serif-gold">something great.</span>
             </h2>
-            <p className="text-white/50 text-sm font-medium max-w-sm leading-relaxed">
-              We combine strategy, design, and technology to help brands navigate the digital landscape with confidence.
+            <p className="footer-subtext">
+              We combine strategy, design, and technology to help brands navigate the digital landscape with confidence and elegance.
             </p>
           </div>
           
-          <a 
-            href="mailto:hello@ariyatvcorp.com" 
-            className="group flex items-center gap-4 bg-[#C5A059] text-[#0D2B45] py-6 px-10 rounded-2xl font-black uppercase tracking-widest text-xs hover:scale-105 transition-transform"
-          >
-            Start a Project
-            <ArrowUpRight size={18} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
-          </a>
-        </div>
-
-        {/* MIDDLE SECTION: GRID NAVIGATION */}
-        <div className="border border-white/10 rounded-[32px] overflow-hidden mb-20">
-          <div className="grid md:grid-cols-3 border-b border-white/10">
-            <FooterLink href="/services/web" text="Web Development" />
-            <FooterLink href="/services/marketing" text="Digital Marketing" />
-            <FooterLink href="/services/branding" text="Brand Identity" />
-          </div>
-          <div className="grid grid-cols-2 md:grid-cols-4">
-            <FooterLink href="/about" text="The Agency" />
-            <FooterLink href="/portfolio" text="Our Work" />
-            <FooterLink href="/careers" text="Careers" />
-            <FooterLink href="/contact" text="Contact" />
+          <div className="footer-cta-action">
+            <a href="mailto:hello@ariya.com" className="btn-gold-solid">
+              Start a Project
+              <ArrowUpRight size={20} />
+            </a>
           </div>
         </div>
 
-        {/* CONTACT INFO BAR */}
-        <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center py-10 border-b border-white/10 gap-8">
-          <div className="flex flex-col md:flex-row gap-8 md:gap-16">
-            <ContactItem icon={<Mail size={16}/>} label="Email us" value="hello@ariya.com" href="mailto:hello@ariya.com" />
-            <ContactItem icon={<Phone size={16}/>} label="Call us" value="+855 (0) 12 345 678" href="tel:+85512345678" />
+        {/* MIDDLE SECTION: CLEAN GRID */}
+        <div className="footer-nav-grid">
+          <div className="nav-column">
+            <h4 className="nav-label">Services</h4>
+            <FooterLink href="#" text="Web Development" />
+            <FooterLink href="#" text="Digital Marketing" />
+            <FooterLink href="#" text="Brand Identity" />
           </div>
-
-          <div className="flex gap-3">
-            <SocialBox icon={<Linkedin size={18} />} href="#" />
-            <SocialBox icon={<Facebook size={18} />} href="#" />
-            <SocialBox icon={<Instagram size={18} />} href="#" />
+          <div className="nav-column">
+            <h4 className="nav-label">Company</h4>
+            <FooterLink href="#" text="The Agency" />
+            <FooterLink href="#" text="Our Work" />
+            <FooterLink href="#" text="Careers" />
+          </div>
+          <div className="nav-column">
+            <h4 className="nav-label">Connect</h4>
+            <div className="contact-details">
+              <a href="mailto:hello@ariya.com" className="contact-link">hello@ariya.com</a>
+              <a href="tel:+85512345678" className="contact-link">+855 12 345 678</a>
+            </div>
+            <div className="social-row">
+              <SocialIcon icon={<Linkedin size={20} />} href="#" />
+              <SocialIcon icon={<Instagram size={20} />} href="#" />
+              <SocialIcon icon={<Facebook size={20} />} href="#" />
+            </div>
           </div>
         </div>
 
         {/* BOTTOM SECTION: LEGAL */}
-        <div className="mt-10 flex flex-col md:flex-row justify-between items-center text-[10px] font-black uppercase tracking-[0.2em] text-white/30">
-          <div className="flex gap-8 mb-4 md:mb-0">
-            <p>© {currentYear} Ariya TV Corp. All Rights Reserved.</p>
-          </div>
-          <div className="flex gap-6">
-            <a href="/privacy" className="hover:text-[#C5A059] transition-colors">Privacy Policy</a>
-            <a href="/terms" className="hover:text-[#C5A059] transition-colors">Terms of Service</a>
+        <div className="footer-bottom">
+          <p className="copyright">© {currentYear} Ariya TV Corp. Built for Excellence.</p>
+          <div className="legal-links">
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
           </div>
         </div>
 
@@ -74,32 +71,17 @@ export const Footer = () => {
   );
 };
 
-// --- Helper Components ---
+// --- Sub-components for Cleanliness ---
 
 const FooterLink = ({ href, text }) => (
-  <a 
-    href={href} 
-    className="px-8 py-10 text-[10px] font-black uppercase tracking-[0.2em] text-white/60 border-r border-white/10 last:border-r-0 hover:bg-white/5 hover:text-[#C5A059] transition-all text-center md:text-left flex items-center justify-between group"
-  >
+  <a href={href} className="footer-nav-link group">
     {text}
-    <ArrowUpRight size={14} className="opacity-0 group-hover:opacity-100 transition-opacity" />
+    <ArrowUpRight size={14} className="link-arrow" />
   </a>
 );
 
-const ContactItem = ({ icon, label, value, href }) => (
-  <div className="flex flex-col gap-2">
-    <span className="text-[9px] font-black uppercase tracking-[0.3em] text-[#C5A059]">{label}</span>
-    <a href={href} className="text-lg font-bold hover:text-[#C5A059] transition-colors">{value}</a>
-  </div>
-);
-
-const SocialBox = ({ icon, href }) => (
-  <a 
-    href={href} 
-    target="_blank" 
-    rel="noopener noreferrer"
-    className="w-12 h-12 rounded-xl border border-white/10 flex items-center justify-center text-white/40 hover:text-[#0D2B45] hover:bg-[#C5A059] hover:border-[#C5A059] transition-all"
-  >
+const SocialIcon = ({ icon, href }) => (
+  <a href={href} className="social-circle-link">
     {icon}
   </a>
 );

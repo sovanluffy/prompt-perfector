@@ -6,6 +6,12 @@
     "paths": {
       "@/*": ["./src/*"]
     },
+    /* Add these lines below */
+    "moduleResolution": "bundler",
+    "module": "ESNext",
+    "jsx": "react-jsx",
+    "lib": ["ESNext", "DOM", "DOM.Iterable"],
+    /* -------------------- */
     "noImplicitAny": false,
     "noUnusedParameters": false,
     "skipLibCheck": true,

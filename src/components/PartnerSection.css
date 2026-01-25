@@ -1,181 +1,169 @@
-/* --- Brand Variables: Executive Trust --- */
+/* --- Style Variables --- */
 :root {
-  --primary-navy: #0D2B45;     /* Executive Base */
-  --accent-gold: #C5A059;      /* Brushed Gold */
-  --bg-pearl: #F9F9F7;         /* Soft Pearl for accents/text */
-  --secondary-slate: #546E7A;  /* Steel Slate */
-  --white: #ffffff;
+  --primary-navy: #0D2B45;
+  --accent-gold: #C5A059;
+  --white-pure: #FFFFFF;
+  --off-white: #F9FAFB;
+  --text-main: #111827;
+  --text-body: #4B5563;
+  --radius-xl: 32px; /* Smooth rounded corners as seen in your image */
+  --shadow-soft: 0 20px 50px rgba(0, 0, 0, 0.08);
 }
 
-/* --- 1. Global Section Styles --- */
+/* --- Main Layout --- */
 .partner-section {
-  background-color: var(--primary-navy); /* Deep Navy instead of Black */
-  padding: 100px 0 60px;
+  background-color: var(--white-pure);
+  padding: 100px 0;
   width: 100%;
-  overflow: hidden;
-  position: relative;
+  overflow-x: hidden;
+  font-family: 'Inter', sans-serif;
 }
 
-/* --- 2. Grid & Container --- */
 .partner-container {
-  width: 100%;
-  max-width: 1440px;
+  max-width: 1280px;
   margin: 0 auto;
   padding: 0 40px;
   display: grid;
-  grid-template-columns: 1.1fr 1fr;
+  grid-template-columns: 1fr 1fr; /* Desktop: Side-by-side */
   gap: 80px;
   align-items: center;
 }
 
-/* --- 3. Text & Messaging --- */
-.partner-content {
-  z-index: 10;
-}
-
+/* --- Block 1: Heading --- */
 .partner-heading {
-  font-size: clamp(2.2rem, 5vw, 3.8rem);
-  color: var(--white);
+  grid-column: 1;
+  font-size: clamp(2.5rem, 5vw, 3.8rem);
+  color: var(--text-main);
   line-height: 1.1;
-  margin-bottom: 25px;
   font-weight: 800;
+  letter-spacing: -0.02em;
+  margin: 0;
 }
 
 .gold-text {
-  font-weight: 300;
+  font-weight: 400;
   font-style: italic;
-  /* Premium Metallic Gradient */
-  background: linear-gradient(135deg, #E2C58A 0%, #C5A059 50%, #A37E3C 100%);
+  background: linear-gradient(135deg, #C5A059 0%, #A37E3C 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-  display: inline-block;
 }
 
-.partner-desc {
-  color: #B0BEC5; /* Softened slate for readability on navy */
-  font-size: 1.15rem;
-  line-height: 1.8;
-  max-width: 520px;
-  margin-bottom: 40px;
-}
-
-/* --- 4. Video Box Styling --- */
-.video-inner {
+/* --- Block 2: Media --- */
+.partner-media {
+  grid-column: 2;
+  grid-row: 1 / span 2; /* Spans height next to text on desktop */
   position: relative;
   width: 100%;
-  aspect-ratio: 16/9;
-  border-radius: 24px;
-  overflow: hidden;
-  background: #091e30; /* Slightly darker shade of the primary navy */
-  border: 1px solid rgba(197, 160, 89, 0.25); /* Subtle Brushed Gold border */
-  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4);
 }
 
-.video-inner video {
+.video-card {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+  z-index: 2;
+  position: relative;
+  line-height: 0;
+}
+
+.main-video {
+  width: 100%;
+  height: auto;
   display: block;
 }
 
-/* Hidden by default on desktop, shown on mobile */
-.mobile-video-block {
-  display: none;
-}
-
-/* --- 5. Logo Ticker (Infinite Scroll) --- */
-.logo-ticker {
-  margin-top: 100px;
-  padding: 50px 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  width: 100%;
-  /* Elegant fade at edges */
-  mask-image: linear-gradient(
-    to right,
-    transparent,
-    black 15%,
-    black 85%,
-    transparent
-  );
-  -webkit-mask-image: linear-gradient(
-    to right,
-    transparent,
-    black 15%,
-    black 85%,
-    transparent
-  );
-}
-
-.logo-track {
+/* --- Block 3: Info (Desc & Button) --- */
+.partner-info {
+  grid-column: 1;
   display: flex;
-  gap: 80px;
-  align-items: center;
+  flex-direction: column;
+  align-items: flex-start;
 }
 
-.ticker-img {
-  height: 32px;
-  width: auto;
-  /* Ghosted Pearl filter */
-  filter: grayscale(1) brightness(2);
-  opacity: 0.35;
-  transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+.partner-desc {
+  color: var(--text-body);
+  font-size: 1.2rem;
+  line-height: 1.6;
+  max-width: 520px;
+  margin: 24px 0 40px;
 }
 
-.ticker-img:hover {
-  opacity: 1;
-  filter: grayscale(0) brightness(1);
-  transform: translateY(-3px);
+.btn-navy {
+  background-color: var(--primary-navy);
+  color: #ffffff;
+  padding: 18px 45px;
+  border-radius: 100px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
 }
 
-/* --- 6. Responsive Logic --- */
+.btn-navy:hover {
+  background-color: var(--accent-gold);
+  transform: translateY(-2px);
+}
 
+/* --- Decorative Elements --- */
+.decorative-glow {
+  position: absolute;
+  top: -15%;
+  right: -10%;
+  width: 70%;
+  height: 70%;
+  background: radial-gradient(circle, rgba(197, 160, 89, 0.12) 0%, transparent 70%);
+  z-index: 1;
+}
+
+/* --- MOBILE RESPONSIVE --- */
+/* This handles the reordering: Heading -> Video -> Description */
 @media (max-width: 1024px) {
-  .partner-section {
-    padding: 80px 0 40px;
-  }
-
   .partner-container {
-    grid-template-columns: 1fr; /* Stack layout */
+    display: flex;
+    flex-direction: column; /* Switch to vertical stack */
     text-align: center;
+    align-items: center;
     gap: 40px;
-    padding: 0 24px;
   }
 
-  .desktop-video-wrapper {
-    display: none;
+  .partner-heading {
+    order: 1; /* Title first */
+    margin-bottom: 0;
   }
 
-  .mobile-video-block {
-    display: block;
-    margin: 10px auto 30px;
-    width: 100%;
-    max-width: 650px;
+  .partner-media {
+    order: 2; /* Video second (Under Title) */
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .partner-info {
+    order: 3; /* Description & Button third (Under Video) */
+    align-items: center;
   }
 
   .partner-desc {
-    margin: 0 auto 40px;
-  }
-
-  .partner-actions {
-    display: flex;
-    justify-content: center;
-  }
-
-  .logo-ticker {
-    margin-top: 60px;
+    margin: 0 auto 30px;
+    font-size: 1.15rem;
   }
 }
 
 @media (max-width: 480px) {
+  .partner-section {
+    padding: 60px 0;
+  }
+  
+  .partner-container {
+    padding: 0 24px;
+    gap: 30px;
+  }
+
   .partner-heading {
-    font-size: 2.1rem;
+    font-size: 2.3rem;
   }
 
-  .logo-track {
-    gap: 45px;
-  }
-
-  .ticker-img {
-    height: 24px;
+  .btn-navy {
+    width: 100%; /* Full width button for mobile ergonomics */
   }
 }

@@ -27,7 +27,7 @@
 .talent-title {
   font-size: clamp(2.2rem, 5vw, 3.5rem);
   font-weight: 900;
-  color: var(--primary-navy);
+  color: var(--accent-gold);
   margin-bottom: 20px;
   line-height: 1.1;
 }

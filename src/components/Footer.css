@@ -1,0 +1,207 @@
+:root {
+  --primary-navy: #0A192F;      /* Elite Midnight Navy */
+  --accent-gold: #D4AF37;       /* Champagne Gold */
+  --white-soft: rgba(255, 255, 255, 0.8);
+  --white-muted: rgba(255, 255, 255, 0.4);
+  --font-heading: 'Lexend', sans-serif;
+  --font-serif: 'Playfair Display', serif;
+}
+
+.footer-section {
+  background-color: var(--primary-navy);
+  color: #ffffff;
+  padding: 120px 0 60px;
+  font-family: var(--font-heading);
+}
+
+.footer-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+/* --- Top CTA Section --- */
+.footer-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 100px;
+  gap: 40px;
+}
+
+.footer-heading {
+  font-size: clamp(2.5rem, 8vw, 5.5rem);
+  font-weight: 900;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+  margin: 0 0 24px 0;
+  text-transform: uppercase;
+}
+
+.serif-gold {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 700;
+  color: var(--accent-gold);
+  text-transform: none; /* Serifs look better in Sentence case */
+  letter-spacing: 0;
+}
+
+.footer-subtext {
+  font-size: 1.1rem;
+  color: var(--white-soft);
+  max-width: 420px;
+  line-height: 1.6;
+}
+
+.btn-gold-solid {
+  background-color: var(--accent-gold);
+  color: var(--primary-navy);
+  padding: 22px 48px;
+  border-radius: 100px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  transition: all 0.4s ease;
+}
+
+.btn-gold-solid:hover {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 20px 40px rgba(212, 175, 55, 0.2);
+}
+
+/* --- Navigation Grid --- */
+.footer-nav-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 80px;
+  padding-bottom: 80px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.nav-label {
+  color: var(--accent-gold);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  margin-bottom: 30px;
+}
+
+.footer-nav-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--white-soft);
+  text-decoration: none;
+  font-size: 1.1rem;
+  padding: 12px 0;
+  border-bottom: 1px solid transparent;
+  transition: all 0.3s ease;
+}
+
+.footer-nav-link:hover {
+  color: #fff;
+  border-bottom: 1px solid var(--accent-gold);
+}
+
+.link-arrow {
+  opacity: 0;
+  transform: translate(-10px, 10px);
+  transition: all 0.3s ease;
+}
+
+.footer-nav-link:hover .link-arrow {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+/* --- Contact & Social --- */
+.contact-details {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.contact-link {
+  color: #fff;
+  font-size: 1.2rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.social-row {
+  display: flex;
+  gap: 15px;
+}
+
+.social-circle-link {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--white-soft);
+  transition: all 0.3s ease;
+}
+
+.social-circle-link:hover {
+  background-color: var(--accent-gold);
+  color: var(--primary-navy);
+  border-color: var(--accent-gold);
+}
+
+/* --- Footer Bottom --- */
+.footer-bottom {
+  padding-top: 40px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: var(--white-muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.legal-links {
+  display: flex;
+  gap: 30px;
+}
+
+.legal-links a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.legal-links a:hover {
+  color: var(--accent-gold);
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 1024px) {
+  .footer-top {
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .footer-nav-grid {
+    grid-template-columns: 1fr;
+    gap: 50px;
+  }
+}
+
+@media (max-width: 480px) {
+  .footer-container { padding: 0 20px; }
+  .footer-heading { font-size: 3rem; }
+  .btn-gold-solid { width: 100%; justify-content: center; }
+  .footer-bottom { flex-direction: column; gap: 20px; text-align: center; }
+}

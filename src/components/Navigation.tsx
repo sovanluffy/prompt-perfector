@@ -1,260 +1,173 @@
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import {
-  Menu,
-  X,
-  ArrowRight,
-  MapPin,
-  Mail,
-  Facebook,
-  Linkedin,
-  ChevronDown,
-  Globe
-} from "lucide-react";
+import { Menu, X, ChevronDown, Monitor, PenTool, Globe, Layers, Phone } from "lucide-react";
 import { useLanguage } from "../context/LanguageContext";
+// If using react-router-dom, import Link and useLocation
+// import { Link, useLocation } from "react-router-dom"; 
 
 const Navigation = () => {
-  const { lang, setLang, t } = useLanguage();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
-  const [popupOpen, setPopupOpen] = useState(false);
-  const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
+  const [activeDropdown, setActiveDropdown] = useState(null);
+  const { lang, setLang } = useLanguage();
+  
+  // const location = useLocation(); // Hook to get current path if using React Router
 
-  // Handle Scroll effect
   useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 40);
-    window.addEventListener("scroll", handleScroll, { passive: true });
+    const handleScroll = () => setIsScrolled(window.scrollY > 20);
+    window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const serviceItems = [
-    { title: 'Web Development', desc: 'Custom high-performance websites.', slug: 'web' },
-    { title: 'Digital Marketing', desc: 'Growth, SEO, and Social management.', slug: 'marketing' },
-    { title: 'Brand Identity', desc: 'Visual storytelling and guidelines.', slug: 'branding' },
-    { title: 'TV Production', desc: 'High-quality media and filming.', slug: 'tv' }
+  const menuLinks = [
+    { 
+      name: lang === "EN" ? "Services" : "សេវាកម្ម", 
+      slug: "services", 
+      path: "#", // Parent usually doesn't link if it has a dropdown
+      items: [
+        { 
+          en: "UX/UI Design", 
+          kh: "រចនា UX/UI", 
+          icon: <PenTool size={18}/>, 
+          path: "/services/ux-ui" // THIS LINKS TO YOUR NEW PAGE
+        },
+        { en: "Digital Marketing", kh: "ទីផ្សារឌីជីថល", icon: <Globe size={18}/>, path: "/services/marketing" },
+        { en: "System Development", kh: "ការអភិវឌ្ឍប្រព័ន្ធ", icon: <Monitor size={18}/>, path: "/services/system" },
+        { en: "Full-stack Solutions", kh: "ដំណោះស្រាយ Full-stack", icon: <Layers size={18}/>, path: "/services/fullstack" }
+      ] 
+    },
+    { name: lang === "EN" ? "Products" : "ផលិតផល", slug: "products", path: "/products", items: null },
+    { name: lang === "EN" ? "Customers" : "អតិថិជន", slug: "customers", path: "/customers", items: null },
+    { name: lang === "EN" ? "Docs" : "ឯកសារ", slug: "docs", path: "/docs", items: null },
   ];
 
-  const menuLinks = [
-    { name: t("home"), slug: "home", hasDropdown: false },
-    { name: t("services"), slug: "services", hasDropdown: true },
-    { name: t("about"), slug: "about", hasDropdown: false },
-    { name: t("contact"), slug: "contact", hasDropdown: false }
-  ];
+  // Helper to handle link clicks
+  const handleLinkClick = () => {
+    setMobileOpen(false);
+    window.scrollTo(0, 0); // Always scroll to top when changing pages
+  };
 
   return (
-    <motion.nav
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      className="fixed top-0 w-full z-[100] font-sans"
-      onMouseLeave={() => setPopupOpen(false)}
-    >
-      {/* ================= TOP BAR (Desktop) ================= */}
-      <div className={`hidden lg:block transition-all duration-500 overflow-hidden bg-[#0D2B45] ${isScrolled ? "h-0" : "h-10 border-b border-white/10"}`}>
-        <div className="max-w-7xl mx-auto px-6 h-full flex justify-between items-center text-[9px] font-black uppercase tracking-[0.3em] text-white/60">
-          <div className="flex h-full">
-            <span className="flex items-center gap-2 pr-8 border-r border-white/10">
-              <MapPin size={10} className="text-[#C5A059]" /> PHNOM PENH
-            </span>
-            <a href="mailto:HELLO@ARIYA.COM" className="flex items-center gap-2 pl-8 hover:text-white transition">
-              <Mail size={10} className="text-[#C5A059]" /> HELLO@ARIYA.COM
-            </a>
-          </div>
-          <div className="flex items-center gap-6">
-            <Facebook size={12} className="hover:text-[#C5A059] cursor-pointer transition-colors" />
-            <Linkedin size={12} className="hover:text-[#C5A059] cursor-pointer transition-colors" />
-          </div>
-        </div>
-      </div>
-
-      {/* ================= MAIN NAV BAR ================= */}
-      <div className={`w-full transition-all duration-300 relative z-[110] ${isScrolled ? "bg-white/95 backdrop-blur-md py-3 shadow-lg" : "bg-[#0D2B45] py-6"}`}>
-        <div className="max-w-7xl mx-auto px-6 flex justify-between items-center">
-          
-          {/* IMPROVED LOGO SECTION */}
-          <a href="/" className="group flex items-center gap-3 no-underline outline-none">
-            <img
-              src="https://ariyatvcorp.com/wp-content/uploads/2025/05/Ariya-Classic-2-768x265.png"
-              alt="Ariya Logo"
-              className={`h-8 lg:h-9 w-auto object-contain transition-all duration-500 
-                ${isScrolled ? "brightness-0 contrast-100" : "brightness-0 invert"} 
-                group-hover:scale-105`}
-            />
-            <div className={`hidden sm:flex flex-col leading-none transition-colors duration-300 ${isScrolled ? "text-[#0D2B45]" : "text-white"}`}>
-              <span className="text-[10px] font-black tracking-[0.2em] uppercase">ARIYA</span>
-              <span className="text-[7px] font-bold tracking-[0.3em] uppercase text-[#C5A059]">CORP</span>
-            </div>
-          </a>
-
-          {/* Desktop Menu */}
-          <div className="hidden xl:flex items-center gap-8">
-            <ul className="flex items-center gap-2">
-              {menuLinks.map((link) => (
-                <li key={link.slug} className="relative">
-                  <button
-                    onMouseEnter={() => link.hasDropdown ? setPopupOpen(true) : setPopupOpen(false)}
-                    className={`flex items-center gap-1 px-4 py-2 text-[10px] font-black tracking-[0.2em] uppercase transition-colors duration-300 ${isScrolled ? "text-[#0D2B45]" : "text-white"} hover:text-[#C5A059]`}
-                  >
-                    {link.name}
-                    {link.hasDropdown && <ChevronDown size={12} className={`transition-transform duration-300 ${popupOpen ? 'rotate-180' : ''}`} />}
-                  </button>
-                </li>
-              ))}
-            </ul>
-            <button className={`px-6 py-2.5 rounded-full text-[10px] font-black uppercase tracking-widest transition-all hover:scale-105 active:scale-95 ${isScrolled ? "bg-[#0D2B45] text-white" : "bg-[#C5A059] text-[#0D2B45]"}`}>
-              {t("book_call")}
-            </button>
-          </div>
-
-          {/* Mobile Toggle */}
-          <button onClick={() => setMobileOpen(true)} className="xl:hidden p-2 transition-transform active:scale-90">
-            <Menu size={28} className={isScrolled ? "text-[#0D2B45]" : "text-[#C5A059]"} />
-          </button>
-        </div>
-
-        {/* Desktop Mega Dropdown */}
-        <AnimatePresence>
-          {popupOpen && (
-            <motion.div
-              initial={{ opacity: 0, y: -10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              className="absolute top-full left-0 w-full bg-white border-t border-gray-100 shadow-2xl"
-              onMouseEnter={() => setPopupOpen(true)}
+    <nav className="fixed top-0 w-full z-[100] px-4 md:px-10 pointer-events-none">
+      <div className={`
+        mx-auto max-w-[1440px] flex items-center justify-between transition-all duration-500 relative pointer-events-auto
+        bg-white shadow-[0_15px_50px_rgba(0,0,0,0.08)] 
+        rounded-b-[40px] border-x border-b border-gray-100
+        ${isScrolled ? "py-4 px-10" : "py-6 px-12"}
+      `}>
+        
+        {/* --- LEFT: MENU --- */}
+        <div className="hidden lg:flex items-center gap-10">
+          {menuLinks.map((link) => (
+            <div 
+              key={link.slug} 
+              onMouseEnter={() => setActiveDropdown(link.slug)} 
+              onMouseLeave={() => setActiveDropdown(null)}
+              className="relative"
             >
-              <div className="max-w-7xl mx-auto grid grid-cols-4 gap-1 p-2">
-                {serviceItems.map((item) => (
-                  <a key={item.slug} href="#" className="group p-8 hover:bg-gray-50 transition-colors border-r border-gray-50 last:border-0">
-                    <span className="text-[9px] font-black text-[#C5A059] uppercase tracking-[0.2em] mb-3 block">Service</span>
-                    <h4 className="text-[#0D2B45] text-lg font-black mb-2 group-hover:translate-x-1 transition-transform">{item.title}</h4>
-                    <p className="text-gray-400 text-xs leading-relaxed mb-4">{item.desc}</p>
-                    <ArrowRight size={16} className="text-[#C5A059] opacity-0 group-hover:opacity-100 transition-all group-hover:translate-x-2" />
-                  </a>
-                ))}
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
+              <a 
+                href={link.path}
+                onClick={handleLinkClick}
+                className={`text-[17px] font-bold text-gray-800 hover:text-[#C5A059] transition-colors flex items-center gap-1.5 no-underline ${lang === 'KH' ? 'font-khmer' : ''}`}
+              >
+                {link.name}
+                {link.items && <ChevronDown size={16} className={`transition-transform duration-300 ${activeDropdown === link.slug ? 'rotate-180' : ''}`} />}
+              </a>
+
+              <AnimatePresence>
+                {activeDropdown === link.slug && link.items && (
+                  <motion.div 
+                    initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 10 }}
+                    className="absolute top-full left-0 mt-4 w-72 bg-white border border-gray-100 rounded-[30px] shadow-2xl p-3"
+                  >
+                    {link.items.map((item, idx) => (
+                      <a 
+                        key={idx} 
+                        href={item.path}
+                        onClick={handleLinkClick}
+                        className={`group p-4 flex items-center gap-4 text-[15px] font-bold text-gray-700 hover:bg-gray-50 hover:text-[#C5A059] rounded-2xl cursor-pointer transition-all no-underline ${lang === 'KH' ? 'font-khmer' : ''}`}
+                      >
+                        <span className="text-gray-300 group-hover:text-[#C5A059] transition-colors">
+                          {item.icon}
+                        </span>
+                        {lang === "EN" ? item.en : item.kh}
+                      </a>
+                    ))}
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+          ))}
+        </div>
+
+        {/* --- CENTER: LOGO --- */}
+        <a href="/" onClick={handleLinkClick} className="lg:absolute lg:left-1/2 lg:-translate-x-1/2 flex items-center gap-3 no-underline group">
+          <img src="/src/assets/logoAriya.png" alt="Logo" className="w-9 h-9 object-contain grayscale brightness-0 group-hover:brightness-100 group-hover:grayscale-0 transition-all duration-500" />
+          <span className="text-2xl font-black tracking-tighter text-black">ARIYA</span>
+        </a>
+
+        {/* --- RIGHT: LANGUAGE & CTA --- */}
+        <div className="hidden lg:flex items-center gap-8">
+          <div className="flex items-center bg-gray-50 border border-gray-200 rounded-full p-1 shadow-inner">
+            <button onClick={() => setLang("KH")} className={`px-4 py-1.5 rounded-full text-xs font-black transition-all ${lang === "KH" ? "bg-[#C5A059] text-white shadow-md" : "text-gray-400"}`}>KH</button>
+            <button onClick={() => setLang("EN")} className={`px-4 py-1.5 rounded-full text-xs font-black transition-all ${lang === "EN" ? "bg-[#C5A059] text-white shadow-md" : "text-gray-400"}`}>EN</button>
+          </div>
+
+          <a 
+            href="tel:+855000000" 
+            className={`bg-[#C5A059] text-white px-8 py-3.5 rounded-full text-[16px] font-black hover:bg-[#b38f4a] transition-all shadow-lg hover:shadow-xl active:scale-95 flex items-center gap-2 no-underline ${lang === 'KH' ? 'font-khmer' : ''}`}
+          >
+            <Phone size={18} />
+            {lang === "EN" ? "Get a Call" : "តេមកយើង"}
+          </a>
+        </div>
+
+        {/* --- MOBILE TOGGLE --- */}
+        <button onClick={() => setMobileOpen(!mobileOpen)} className="lg:hidden p-2 text-black transition-transform active:scale-90">
+          {mobileOpen ? <X size={30} /> : <Menu size={30} />}
+        </button>
       </div>
 
-      {/* ================= MOBILE DRAWER ================= */}
+      {/* --- MOBILE MENU --- */}
       <AnimatePresence>
         {mobileOpen && (
-          <>
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setMobileOpen(false)}
-              className="fixed inset-0 bg-[#0D2B45]/40 backdrop-blur-md z-[290]"
-            />
-
-            <motion.div
-              initial={{ y: "100%" }}
-              animate={{ y: 0 }}
-              exit={{ y: "100%" }}
-              transition={{ type: "spring", damping: 25, stiffness: 200 }}
-              className="fixed bottom-0 left-0 right-0 h-[92%] bg-white z-[300] flex flex-col shadow-2xl rounded-t-[32px] overflow-hidden"
-            >
-              <div className="w-full flex justify-center py-4">
-                <div className="w-12 h-1.5 bg-gray-200 rounded-full" />
-              </div>
-
-              <div className="px-8 pb-6 flex justify-between items-center border-b border-gray-50">
-                <img 
-                  src="https://ariyatvcorp.com/wp-content/uploads/2025/05/Ariya-Classic-2-768x265.png" 
-                  className="h-7 brightness-0" 
-                  alt="Logo" 
-                />
-                <button 
-                  onClick={() => setMobileOpen(false)} 
-                  className="w-10 h-10 flex items-center justify-center bg-gray-50 rounded-full text-[#0D2B45]"
-                >
-                  <X size={20} />
-                </button>
-              </div>
-
-              <div className="flex-1 overflow-y-auto px-8 py-6">
-                <p className="text-[#C5A059] text-[11px] font-bold uppercase tracking-[0.2em] mb-4">Explore Menu</p>
-                
-                <div className="space-y-1">
-                  {menuLinks.map((link) => (
-                    <div key={link.slug}>
-                      {link.hasDropdown ? (
-                        <>
-                          <button 
-                            onClick={() => setMobileServicesOpen(!mobileServicesOpen)}
-                            className="w-full text-left py-4 flex justify-between items-center"
-                          >
-                            <span className={`text-2xl font-bold ${mobileServicesOpen ? 'text-[#C5A059]' : 'text-[#0D2B45]'}`}>
-                              {link.name}
-                            </span>
-                            <ChevronDown className={`transition-transform duration-500 ${mobileServicesOpen ? 'rotate-180 text-[#C5A059]' : 'text-gray-300'}`} />
-                          </button>
-                          
-                          <AnimatePresence>
-                            {mobileServicesOpen && (
-                              <motion.div 
-                                initial={{ height: 0, opacity: 0 }}
-                                animate={{ height: "auto", opacity: 1 }}
-                                exit={{ height: 0, opacity: 0 }}
-                                className="overflow-hidden bg-gray-50 rounded-2xl"
-                              >
-                                <div className="p-2 space-y-1">
-                                  {serviceItems.map((service) => (
-                                    <a key={service.slug} href="#" className="flex flex-col p-4 hover:bg-white rounded-xl transition-colors">
-                                      <span className="text-[#0D2B45] font-bold text-sm">{service.title}</span>
-                                      <span className="text-gray-400 text-[11px] mt-0.5">{service.desc}</span>
-                                    </a>
-                                  ))}
-                                </div>
-                              </motion.div>
-                            )}
-                          </AnimatePresence>
-                        </>
-                      ) : (
-                        <a href="#" className="flex justify-between items-center py-4 border-b border-gray-50 group">
-                          <span className="text-2xl font-bold text-[#0D2B45] group-active:text-[#C5A059]">{link.name}</span>
-                          <ArrowRight size={18} className="text-gray-200" />
+          <motion.div 
+            initial={{ y: -20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -20, opacity: 0 }}
+            className="absolute top-full left-4 right-4 mt-3 bg-white rounded-[40px] shadow-2xl flex flex-col p-8 lg:hidden pointer-events-auto max-h-[85vh] overflow-y-auto"
+          >
+            <div className="flex flex-col gap-5">
+              {menuLinks.map((link) => (
+                <div key={link.slug} className="border-b border-gray-50 pb-5 last:border-0">
+                  <a 
+                    href={link.path}
+                    onClick={handleLinkClick}
+                    className={`text-2xl font-black text-black mb-3 block no-underline ${lang === 'KH' ? 'font-khmer' : ''}`}
+                  >
+                    {link.name}
+                  </a>
+                  {link.items && (
+                    <div className="pl-4 flex flex-col gap-4">
+                      {link.items.map((item, i) => (
+                        <a 
+                          key={i} 
+                          href={item.path}
+                          onClick={handleLinkClick}
+                          className={`text-lg text-gray-500 font-bold flex items-center gap-3 no-underline ${lang === 'KH' ? 'font-khmer' : ''}`}
+                        >
+                          <span className="text-[#C5A059]">{item.icon}</span>
+                          {lang === "EN" ? item.en : item.kh}
                         </a>
-                      )}
+                      ))}
                     </div>
-                  ))}
+                  )}
                 </div>
-
-                {/* Language Switcher */}
-                <div className="mt-10 p-6 bg-gray-50 rounded-2xl flex items-center justify-between">
-                  <div className="flex items-center gap-3">
-                    <Globe size={18} className="text-[#C5A059]" />
-                    <span className="text-[11px] font-bold text-gray-400 uppercase tracking-widest">Language</span>
-                  </div>
-                  <div className="flex bg-white p-1 rounded-lg shadow-sm">
-                    <button 
-                      onClick={() => setLang('KH')} 
-                      className={`px-3 py-1.5 rounded-md text-[10px] font-black transition-all ${lang === 'KH' ? 'bg-[#0D2B45] text-white' : 'text-gray-400'}`}
-                    >
-                      KHMER
-                    </button>
-                    <button 
-                      onClick={() => setLang('EN')} 
-                      className={`px-3 py-1.5 rounded-md text-[10px] font-black transition-all ${lang === 'EN' ? 'bg-[#0D2B45] text-white' : 'text-gray-400'}`}
-                    >
-                      ENGLISH
-                    </button>
-                  </div>
-                </div>
-              </div>
-
-              <div className="p-8 bg-white border-t border-gray-50">
-                <button className="w-full bg-[#0D2B45] text-white py-4 rounded-xl font-bold text-base flex justify-center items-center gap-3 shadow-lg active:scale-95 transition-all">
-                  {t("book_call") || "Book a Call"}
-                  <ArrowRight size={18} />
-                </button>
-              </div>
-            </motion.div>
-          </>
+              ))}
+            </div>
+            {/* ... rest of the mobile menu remains the same ... */}
+          </motion.div>
         )}
       </AnimatePresence>
-    </motion.nav>
+    </nav>
   );
 };
 

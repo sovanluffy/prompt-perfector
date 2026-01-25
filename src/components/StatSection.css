@@ -1,0 +1,147 @@
+/* --- Root Variables & Fonts --- */
+:root {
+  --angkor-gold: #b89f3e;
+  --text-dark: #0f172a;
+  --text-muted: #4b5563;
+  --border-light: #e2e8f0;
+  --khmer-font: 'Kantumruy Pro', 'Noto Sans Khmer', sans-serif;
+  --eng-font: 'Inter', -apple-system, sans-serif;
+}
+
+.premium-stat-section {
+  background-color: #ffffff;
+  padding: 120px 0;
+  overflow: visible;
+}
+
+/* --- Desktop Layout Grid --- */
+.premium-grid {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 60px;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr; 
+  gap: 100px;
+  align-items: start;
+}
+
+/* Desktop positioning logic */
+.mobile-video-order { grid-column: 1; grid-row: 1 / 3; position: sticky; top: 80px; }
+.mobile-header-order { grid-column: 2; grid-row: 1; }
+.mobile-stats-order { grid-column: 2; grid-row: 2; }
+
+/* --- Video Cards --- */
+.video-stack { display: flex; flex-direction: column; gap: 40px; }
+.large-video-card {
+  position: relative;
+  width: 100%;
+  border-radius: 32px;
+  overflow: hidden;
+  box-shadow: 0 40px 100px -20px rgba(0, 0, 0, 0.12);
+  background: #000;
+}
+.premium-video { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; }
+.video-info-overlay {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  padding: 40px;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.9));
+  color: #d1b454;
+}
+
+/* --- Typography --- */
+.angkor-tag { color: var(--angkor-gold); font-weight: 900; font-size: 0.9rem; letter-spacing: 4px; display: block; margin-bottom: 20px; }
+.en-headline-big { font-family: var(--eng-font); font-size: 4.5rem; font-weight: 900; line-height: 1.05; letter-spacing: -3px; color: var(--text-dark); }
+.kh-headline-big { font-family: var(--khmer-font); font-size: 3.5rem; line-height: 1.3; color: var(--text-dark); }
+.premium-desc { font-size: 1.25rem; line-height: 1.8; color: var(--text-muted); margin: 30px 0 60px 0; }
+
+/* --- The Bento Stats Grid (Rounded Box Look) --- */
+.bento-premium-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  /* Container styling for the rounded border box */
+  border: 1px solid var(--border-light);
+  border-radius: 40px; 
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.bento-cell-large {
+  padding: 80px 40px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  /* Thin internal lines */
+  border: 0.5px solid var(--border-light);
+  transition: background 0.4s ease;
+}
+
+.bento-cell-large:hover { background: #f8fafc; }
+
+.bento-number-big {
+  font-size: 4.5rem;
+  font-weight: 900;
+  color: var(--angkor-gold);
+  display: block;
+  margin-bottom: 10px;
+  letter-spacing: -2px;
+}
+
+.bento-text-big {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* --- Responsive States --- */
+
+@media (max-width: 1024px) {
+  .premium-grid {
+    display: flex;
+    flex-direction: column;
+    padding: 0 24px;
+    gap: 40px;
+  }
+  .mobile-header-order { order: 1; text-align: center; }
+  .mobile-video-order { order: 2; position: relative; top: 0; }
+  .mobile-stats-order { order: 3; width: 100%; display: flex; justify-content: center; }
+  .premium-desc { margin: 20px auto 40px auto; }
+}
+
+@media (max-width: 640px) {
+  /* This prevents the stats from being full-width on mobile */
+  .mobile-stats-order {
+    padding: 0 80px; 
+  }
+
+  .bento-premium-grid {
+    grid-template-columns: 1fr 1fr; /* Keep 2 columns */
+    max-width: 100%; /* Limits width to create the "card" look */
+    margin: 0 auto;   /* Centers the grid container */
+    border-radius: 30px; /* Large rounded corners from your image */
+  }
+
+  .bento-cell-large {
+    padding: 45px 15px; /* Tighter padding for mobile cells */
+  }
+
+  .bento-number-big { 
+    font-size: 2.2rem; /* Scaled down for mobile row fit */
+    letter-spacing: -1px;
+    margin-bottom: 5px;
+  }
+
+  .bento-text-big { 
+    font-size: 0.72rem; /* Smaller text for labels */
+    letter-spacing: 0px;
+    line-height: 1.4;
+  }
+
+  /* Headline scaling */
+  .en-headline-big { font-size: 2.5rem; }
+  .kh-headline-big { font-size: 2rem; }
+}

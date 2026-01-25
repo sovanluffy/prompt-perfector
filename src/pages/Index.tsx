@@ -1,6 +1,6 @@
 import Navigation from "@/components/Navigation";
 import { HeroSection } from "@/components/HeroSection";
-import { PartnerSection } from "@/components/PartnerSection"; // Fixed named import
+import  StartSection  from "@/components/PartnerSection"; // Fixed named import
 import { PartnershipSection } from "@/components/PartnershipSection"; 
 import { ServicesSection } from "@/components/ServicesSection";
 import { BrandElevation } from "@/components/BrandElevation";
@@ -24,7 +24,7 @@ const Index = () => {
         <HeroSection />
         
         {/* 1. Results First: Social proof and trusted partners */}
-        <PartnerSection /> 
+        <StartSection /> 
         
         {/* Team & Expertise: Showcasing the talent behind the work */}
         <TalentSection />

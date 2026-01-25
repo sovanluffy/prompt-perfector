@@ -1,81 +1,109 @@
 import React from "react";
-import { motion } from "framer-motion";
-import { useLanguage } from "@/context/LanguageContext"; // Adjust path as needed
-import "./PartnerSection.css";
+import { motion, AnimatePresence } from "framer-motion";
+import { useLanguage } from "@/context/LanguageContext";
+import "./StatSection.css";
+import Video from "@/assets/tinyvid_optimized_showreel_2.mp4"
+
+const StatSection: React.FC = () => {
+  const { lang } = useLanguage();
 
 const content = {
-  EN: {
-    heading: "Your Creative Growth Partner",
-    highlight: "Creative",
-    description: "We aren’t just another agency—we’re an extension of your team. We blend strategy-led design with high-performance development to scale your vision and capture your market.",
-    button: "Book a Demo"
-  },
-  KH: {
-    heading: "ដៃគូរីកចម្រើនផ្នែកច្នៃប្រឌិតរបស់អ្នក",
-    highlight: "ច្នៃប្រឌិត",
-    description: "យើងមិនមែនគ្រាន់តែជាភ្នាក់ងារផ្សេងទៀតនោះទេ យើងគឺជាផ្នែកបន្ថែមនៃក្រុមរបស់អ្នក។ យើងរួមបញ្ចូលគ្នានូវការរចនាដែលដឹកនាំដោយយុទ្ធសាស្ត្រ ជាមួយនឹងការអភិវឌ្ឍន៍ដែលមានប្រសិទ្ធភាពខ្ពស់ ដើម្បីពង្រីកចក្ខុវិស័យរបស់អ្នក។",
-    button: "កក់ការបង្ហាញ"
-  }
-};
+    KH: {
+      tag: "ស្ថិតិគម្រោង",
+      headline: "ការរចនាបទពិសោធន៍ឌីជីថល",
+      description: "បេសកកម្មរបស់យើងគឺជំរុញការលូតលាស់នៃអាជីវកម្មរបស់អ្នក តាមរយៈការរចនាគេហទំព័រ និងកម្មវិធីទូរស័ព្ទដែលមានលក្ខណៈទំនើប កម្រិតខ្ពស់ និងផ្តល់នូវបទពិសោធន៍អ្នកប្រើប្រាស់យ៉ាងរលូនបំផុត។ យើងរួមបញ្ចូលគ្នានូវសោភ័ណភាពសិល្បៈ ជាមួយនឹងបច្ចេកវិទ្យាឈានមុខគេ ដើម្បីធានាថាគ្រប់ផលិតផលឌីជីថលទាំងអស់ មិនត្រឹមតែស្រស់ស្អាតប៉ុណ្ណោះទេ ប៉ុន្តែថែមទាំងមានប្រសិទ្ធភាពខ្ពស់ក្នុងការបង្កើនទំនុកចិត្ត និងការលក់សម្រាប់ម៉ាកយីហោរបស់អ្នក។",
+      video1: { title: "ការរចនាគេហទំព័រ", desc: "បទពិសោធន៍អ្នកប្រើប្រាស់កម្រិតខ្ពស់" },
+      video2: { title: "កម្មវិធីទូរស័ព្ទ", desc: "ដំណោះស្រាយទំនើបសម្រាប់អាជីវកម្ម" },
+      stats: [
+        { value: "98%", label: "អត្រាការពេញចិត្ត" },
+        { value: "35%+", label: "ការកើនឡើងការលក់" },
+        { value: "60+", label: "អ្នកជំនាញក្នុងក្រុម" },
+        { value: "500M+", label: "វិនិយោគសរុប" },
+        { value: "120+", label: "គម្រោងបានបញ្ចប់" }, // New Idea Added
+      ],
+    },
+    EN: {
+      tag: "PROJECT STATS",
+      headline: "Digital Experience Design",
+      description: "Our mission is to empower your business growth through the creation of sophisticated digital ecosystems. We specialize in high-end web and mobile solutions that prioritize seamless user experiences and cutting-edge performance. By merging artistic vision with strategic executive functionality, we ensure that every pixel serves a purpose—transforming your brand’s digital presence into a powerful tool for customer engagement, operational efficiency, and sustainable market scaling.",
+      video1: { title: "Web Design", desc: "High-end user experiences" },
+      video2: { title: "Mobile Apps", desc: "Modern business solutions" },
+      stats: [
+        { value: "98%", label: "Customer Satisfaction" },
+        { value: "35%+", label: "Conversion Boost" },
+        { value: "60+", label: "Team Experts" },
+        { value: "500M+", label: "Total Raised" },
+        { value: "120+", label: "Projects Completed" }, // New Idea Added
+      ],
+    },
+  };
 
-export const PartnerSection = () => {
-  const { lang } = useLanguage();
-  const t = content[lang]; // Shortcut for translation
+  const t = content[lang];
 
   return (
-    <section className="partner-section">
-      <div className="partner-container">
+    <section className="premium-stat-section">
+      <div className="premium-grid">
         
-        {/* BLOCK 1: Heading */}
-        <motion.h2 
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-          className="partner-heading"
-        >
-          {/* Handled for Khmer/English structure */}
-          {lang === 'EN' ? (
-            <>Your <span className="gold-text">{t.highlight}</span> <br /> Growth Partner</>
-          ) : (
-            <>{t.heading}</>
-          )}
-        </motion.h2>
+        {/* HEADER AREA - Shows first on mobile */}
+        <div className="mobile-header-order">
+          <AnimatePresence mode="wait">
+            <motion.div 
+              key={lang}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="text-content"
+            >
+              <span className="angkor-tag">{t.tag}</span>
+              <h2 className={lang === 'KH' ? "kh-headline-big" : "en-headline-big"}>{t.headline}</h2>
+              <p className="premium-desc">{t.description}</p>
+            </motion.div>
+          </AnimatePresence>
+        </div>
 
-        {/* BLOCK 2: Media (Video) */}
-        <motion.div 
-          initial={{ opacity: 0, scale: 0.9 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          viewport={{ once: true }}
-          className="partner-media"
-        >
-          <div className="video-card">
-            <video autoPlay loop muted playsInline className="main-video">
-              <source 
+        {/* VIDEO AREA - Shows under Title on mobile */}
+        <div className="video-sticky-column mobile-video-order">
+          <div className="video-stack">
+            <div className="large-video-card">
+              <video 
+                className="premium-video" 
                 src="https://designindc.com/wp-content/uploads/Design-In-DC-your-creative-agency-partner-2.mp4" 
-                type="video/mp4" 
+                autoPlay playsInline muted loop 
               />
-            </video>
-          </div>
-          <div className="decorative-glow"></div>
-        </motion.div>
+              <div className="video-info-overlay">
+                <h4>{t.video1.title}</h4>
+                <p>{t.video1.desc}</p>
+              </div>
+            </div>
 
-        {/* BLOCK 3: Description and Button */}
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.3 }}
-          viewport={{ once: true }}
-          className="partner-info"
-        >
-          <p className="partner-desc">{t.description}</p>
-          <div className="partner-actions">
-            <button className="btn-navy">{t.button}</button>
+            <div className="large-video-card">
+              <video 
+                className="premium-video" 
+                src={Video}
+                autoPlay playsInline muted loop 
+              />
+              <div className="video-info-overlay">
+                <h4>{t.video2.title}</h4>
+                <p>{t.video2.desc}</p>
+              </div>
+            </div>
           </div>
-        </motion.div>
+        </div>
+
+        {/* STATS AREA - Shows last on mobile */}
+        <div className="mobile-stats-order">
+          <div className="bento-premium-grid">
+            {t.stats.map((stat, i) => (
+              <div key={i} className="bento-cell-large">
+                <span className="bento-number-big">{stat.value}</span>
+                <span className="bento-text-big">{stat.label}</span>
+              </div>
+            ))}
+          </div>
+        </div>
 
       </div>
     </section>
   );
 };
+
+export default StatSection;

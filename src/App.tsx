@@ -10,7 +10,6 @@ import { LanguageProvider, useLanguage } from "./context/LanguageContext";
 
 // Pages
 import Index from "./pages/Index";
-import UXUIPage from "./pages/UXUIPage"; // 1. Import your new page component
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -44,7 +43,6 @@ const App = () => (
 
               {/* 2. Add the UX/UI Service Route */}
               {/* Make sure this path matches the 'path' in your Navigation.jsx */}
-              <Route path="/services/ux-ui" element={<UXUIPage />} />
               
               {/* 404 Catch-all */}
               <Route path="*" element={<NotFound />} />

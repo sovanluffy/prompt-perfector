@@ -10,7 +10,14 @@ import { LanguageProvider, useLanguage } from "./context/LanguageContext";
 
 // Pages
 import Index from "./pages/Index";
+import ServicesUXUI from "./pages/ServicesUXUI";
 import NotFound from "./pages/NotFound";
+import Products from "./pages/Products";
+import Customers from "./pages/Customers";
+import About from "./pages/About";
+import ServicesMarketing from "./pages/ServicesMarketing";
+import ServicesSystem from "./pages/ServicesSystem";
+import ServicesFullstack from "./pages/ServicesFullstack";
 
 const queryClient = new QueryClient();
 
@@ -35,15 +42,21 @@ const App = () => (
         <TooltipProvider>
           <Toaster />
           <Sonner />
-          
+
           <BrowserRouter>
             <Routes>
               {/* Main Landing Page */}
               <Route path="/" element={<Index />} />
+              <Route path="/products" element={<Products />} />
+              <Route path="/customers" element={<Customers />} />
+              <Route path="/about" element={<About />} />
 
-              {/* 2. Add the UX/UI Service Route */}
-              {/* Make sure this path matches the 'path' in your Navigation.jsx */}
-              
+              {/* Services Routes */}
+              <Route path="/services/ux-ui" element={<ServicesUXUI />} />
+              <Route path="/services/marketing" element={<ServicesMarketing />} />
+              <Route path="/services/system" element={<ServicesSystem />} />
+              <Route path="/services/fullstack" element={<ServicesFullstack />} />
+
               {/* 404 Catch-all */}
               <Route path="*" element={<NotFound />} />
             </Routes>

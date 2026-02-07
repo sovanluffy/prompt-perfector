@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, ChevronDown, Monitor, PenTool, Globe, Layers, Phone, ArrowRight } from "lucide-react";
 import { useLanguage } from "../context/LanguageContext";
-import logo from"@/assets/logoAriya.png";
+import logo from "@/assets/logoAriya.png";
 
 const Navigation = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -18,20 +18,20 @@ const Navigation = () => {
   }, []);
 
   const menuLinks = [
-    { 
-      name: lang === "EN" ? "Services" : "សេវាកម្ម", 
-      slug: "services", 
+    {
+      name: lang === "EN" ? "Services" : "សេវាកម្ម",
+      slug: "services",
       path: "#",
       items: [
-        { en: "UX/UI Design", kh: "រចនា UX/UI", icon: <PenTool size={18}/>, path: "/services/ux-ui" },
-        { en: "Digital Marketing", kh: "ទីផ្សារឌីជីថល", icon: <Globe size={18}/>, path: "/services/marketing" },
-        { en: "System Development", kh: "ការអភិវឌ្ឍប្រព័ន្ធ", icon: <Monitor size={18}/>, path: "/services/system" },
-        { en: "Full-stack Solutions", kh: "ដំណោះស្រាយ Full-stack", icon: <Layers size={18}/>, path: "/services/fullstack" }
-      ] 
+        { en: "UX/UI Design", kh: "រចនា UX/UI", icon: <PenTool size={18} />, path: "/services/ux-ui" },
+        { en: "Digital Marketing", kh: "ទីផ្សារឌីជីថល", icon: <Globe size={18} />, path: "/services/marketing" },
+        { en: "System Development", kh: "ការអភិវឌ្ឍប្រព័ន្ធ", icon: <Monitor size={18} />, path: "/services/system" },
+        { en: "Full-stack Solutions", kh: "ដំណោះស្រាយ Full-stack", icon: <Layers size={18} />, path: "/services/fullstack" }
+      ]
     },
     { name: lang === "EN" ? "Products" : "ផលិតផល", slug: "products", path: "/products", items: null },
     { name: lang === "EN" ? "Customers" : "អតិថិជន", slug: "customers", path: "/customers", items: null },
-    { name: lang === "EN" ? "Docs" : "ឯកសារ", slug: "docs", path: "/docs", items: null },
+    { name: lang === "EN" ? "About" : "អំពីពួកយើង", slug: "about", path: "/about", items: null },
   ];
 
   const handleLinkClick = () => {
@@ -50,8 +50,8 @@ const Navigation = () => {
         transition={{ type: "spring", stiffness: 350, damping: 30 }}
         className="absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] bg-[#C5A059] rounded-full z-0"
       />
-      
-      <button 
+
+      <button
         onClick={() => setLang("KH")}
         className={`relative z-10 flex items-center gap-2 px-4 py-1.5 rounded-full text-[11px] font-black transition-colors duration-300 ${lang === "KH" ? "text-white" : "text-gray-400"}`}
       >
@@ -59,7 +59,7 @@ const Navigation = () => {
         KH
       </button>
 
-      <button 
+      <button
         onClick={() => setLang("EN")}
         className={`relative z-10 flex items-center gap-2 px-4 py-1.5 rounded-full text-[11px] font-black transition-colors duration-300 ${lang === "EN" ? "text-white" : "text-gray-400"}`}
       >
@@ -77,17 +77,17 @@ const Navigation = () => {
         rounded-b-[30px] md:rounded-b-[40px] border-x border-b border-gray-100
         ${isScrolled ? "py-4 px-8" : "py-6 px-12"}
       `}>
-        
+
         {/* --- LEFT: DESKTOP MENU --- */}
         <div className="hidden lg:flex items-center gap-10">
           {menuLinks.map((link) => (
-            <div 
-              key={link.slug} 
-              onMouseEnter={() => setActiveDropdown(link.slug)} 
+            <div
+              key={link.slug}
+              onMouseEnter={() => setActiveDropdown(link.slug)}
               onMouseLeave={() => setActiveDropdown(null)}
               className="relative"
             >
-              <a 
+              <a
                 href={link.path}
                 className={`text-[17px] font-bold text-gray-800 hover:text-[#C5A059] transition-colors flex items-center gap-1.5 no-underline ${lang === 'KH' ? 'font-khmer' : ''}`}
               >
@@ -97,13 +97,13 @@ const Navigation = () => {
 
               <AnimatePresence>
                 {activeDropdown === link.slug && link.items && (
-                  <motion.div 
+                  <motion.div
                     initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 10 }}
                     className="absolute top-full left-0 mt-4 w-72 bg-white border border-gray-100 rounded-[30px] shadow-2xl p-3"
                   >
                     {link.items.map((item, idx) => (
-                      <a 
-                        key={idx} 
+                      <a
+                        key={idx}
                         href={item.path}
                         onClick={handleLinkClick}
                         className={`group p-4 flex items-center gap-4 text-[15px] font-bold text-gray-700 hover:bg-gray-50 hover:text-[#C5A059] rounded-2xl cursor-pointer transition-all no-underline ${lang === 'KH' ? 'font-khmer' : ''}`}
@@ -129,8 +129,8 @@ const Navigation = () => {
         <div className="hidden lg:flex items-center gap-8">
           <LanguageToggle />
 
-          <a 
-            href="tel:+855000000" 
+          <a
+            href="tel:+855000000"
             className={`bg-[#C5A059] text-white px-8 py-3.5 rounded-full text-[15px] font-black hover:bg-[#b38f4a] transition-all shadow-lg active:scale-95 flex items-center gap-2 no-underline ${lang === 'KH' ? 'font-khmer' : ''}`}
           >
             <Phone size={18} />
@@ -147,7 +147,7 @@ const Navigation = () => {
       {/* --- IMPROVED MOBILE MENU --- */}
       <AnimatePresence>
         {mobileOpen && (
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, y: -20, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -10, scale: 0.98 }}
             className="absolute top-full left-4 right-4 mt-3 bg-white rounded-[35px] shadow-2xl flex flex-col pointer-events-auto border border-gray-50 overflow-hidden"
           >
@@ -156,7 +156,7 @@ const Navigation = () => {
                 <div key={link.slug} className="mb-2">
                   {link.items ? (
                     <div>
-                      <button 
+                      <button
                         onClick={() => setMobileMenuOpen(mobileMenuOpen === link.slug ? null : link.slug)}
                         className={`w-full flex items-center justify-between p-4 rounded-2xl transition-all ${mobileMenuOpen === link.slug ? 'bg-gray-50 text-[#C5A059]' : 'text-black'}`}
                       >
@@ -192,8 +192,8 @@ const Navigation = () => {
                 <LanguageToggle isMobile={true} />
               </div>
 
-              <a 
-                href="tel:+855000000" 
+              <a
+                href="tel:+855000000"
                 className={`bg-[#C5A059] text-white py-4 rounded-[20px] flex items-center justify-center gap-3 font-black shadow-lg no-underline active:scale-95 transition-all ${lang === 'KH' ? 'font-khmer' : ''}`}
               >
                 <Phone size={20} />

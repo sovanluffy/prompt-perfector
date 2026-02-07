@@ -76,7 +76,7 @@ export const HeroSection = () => {
             </h1>
             <p className={lang === 'KH' ? 'khmer-font' : ''}>{content.desc}</p>
             <div className="btn-row">
-              <button className="gold-button">{content.btn1} <ArrowUpRight size={18}/></button>
+              <button className="gold-button">{content.btn1} <ArrowUpRight size={18} /></button>
               <button className="outline-button">{content.btn2}</button>
             </div>
           </motion.div>
@@ -84,9 +84,9 @@ export const HeroSection = () => {
           {/* Right Side: Dual Auto-Scrolling Columns with Titles */}
           <div className="hero-visuals vertical-slider-area">
             <div className="slider-column">
-              <motion.div 
+              <motion.div
                 className="scroll-track"
-                animate={{ y: [0, -1200] }} 
+                animate={{ y: [0, -1200] }}
                 transition={{ repeat: Infinity, duration: 30, ease: "linear" }}
               >
                 {[...col1Services, ...col1Services, ...col1Services].map((item, i) => (
@@ -101,9 +101,9 @@ export const HeroSection = () => {
             </div>
 
             <div className="slider-column stagger-down">
-              <motion.div 
+              <motion.div
                 className="scroll-track"
-                animate={{ y: [-1200, 0] }} 
+                animate={{ y: [-1200, 0] }}
                 transition={{ repeat: Infinity, duration: 30, ease: "linear" }}
               >
                 {[...col2Services, ...col2Services, ...col2Services].map((item, i) => (
